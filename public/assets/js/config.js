@@ -1,0 +1,3 @@
+const SB_URL="https://wdaajhruagxdbpslmnml.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndkYWFqaHJ1YWd4ZGJwc2xtbm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MzU3OTMsImV4cCI6MjEwNzExMTc5M30.8bltsKy5W8gd0fAoVE1Ftdo1wTW-rBjHLcTlPwh7qtU";
+const ADMIN_UID="a3046172-593d-4924-b592-93440082fbae";

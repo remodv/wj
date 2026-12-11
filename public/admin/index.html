@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F7FB8">
+<title>واجبات باچر - الإدارة</title>
+<link rel="icon" type="image/png" sizes="512x512" href="../images/logo-mark.webp">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/theme-sky.css?v=26.12.11">
+<link rel="stylesheet" href="../assets/css/files.css?v=26.12.11">
+<style>
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;min-height:100dvh}
+.page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
+.page-top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:inherit;text-decoration:none}
+.page-top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.page-top .tools{display:flex;gap:8px}
+.page-top .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--top-btn);color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.page-top .icon-btn:hover{background:var(--top-btn-h)}
+main{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
+.center{min-height:calc(100dvh - 70px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:400px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:0 24px 60px rgba(14,40,30,.18);animation:wjIn .6s cubic-bezier(.2,.8,.2,1) both}
+.login-card .mark{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 12px;background:#fff}
+.login-card h1{margin:0 0 6px;text-align:center;font-size:21px}
+.login-card p.sub{margin:0 0 20px;text-align:center;color:var(--muted);font-size:14px}
+.login-card .btn{width:100%;margin-top:6px;min-height:50px;font-size:16px}
+.btn[aria-busy="true"]{pointer-events:none;opacity:.85}
+.wjf .toolbar .btn{flex:1 1 140px}
+.wjf .tab{font-size:14px}
+</style>
+</head>
+<body class="wjf">
+<header class="page-top">
+  <a class="brand" href="../"><img src="../images/logo-mark.webp" alt="">واجبات باچر - الإدارة</a>
+  <div class="tools">
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر"><span class="material-icons-round">dark_mode</span></button>
+    <button class="icon-btn" id="logout" type="button" aria-label="تسجيل الخروج" hidden><span class="material-icons-round">logout</span></button>
+  </div>
+</header>
+
+<section id="login" class="center" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <img class="mark" src="../images/logo-mark.webp" alt="">
+    <h1>دخول المدير</h1>
+    <p class="sub">أدخل بيانات حساب الإدارة للمتابعة</p>
+    <label class="field"><span>البريد الإلكتروني</span><input id="l-email" type="email" autocomplete="username" required></label>
+    <label class="field"><span>كلمة المرور</span><input id="l-pass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="login-err"></p>
+    <button class="btn pri" id="l-go" type="submit"><span class="label">دخول</span></button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <nav class="tabs">
+    <button class="tab on" data-tab="sched" type="button">الجدول</button>
+    <button class="tab" data-tab="data" type="button">البيانات</button>
+    <button class="tab" data-tab="appts" type="button">المواعيد</button>
+      <button class="tab" data-tab="files" type="button">الملفات</button>
+  </nav>
+
+  <section id="t-sched">
+    <div class="chips" id="days" role="tablist" aria-label="اليوم"></div>
+    <div id="lessons"></div>
+    <button class="btn pri" id="save-sched" type="button" style="width:100%;margin-top:10px">حفظ جدول اليوم</button>
+  </section>
+
+  <section id="t-data" hidden>
+    <div class="seg" id="data-kind" role="tablist"><button class="on" type="button" data-k="subs">المواد</button><button type="button" data-k="roles">المناصب</button><button type="button" data-k="pubs">الناشرون</button></div>
+    <button class="btn pri" id="data-add" type="button" style="width:100%"><span class="material-icons-round">add</span>إضافة</button>
+    <ul class="rows" id="data-list"></ul>
+  </section>
+
+  <section id="t-appts" hidden>
+    <button class="btn pri" id="ap-add" type="button" style="width:100%"><span class="material-icons-round">add</span>إضافة موعد</button>
+    <ul class="rows" id="appt-list"></ul>
+  </section>
+
+  <section id="t-files" hidden>
+    <div class="toolbar">
+      <button class="btn ghost" id="f-folder" type="button"><span class="material-icons-round">create_new_folder</span>مجلد جديد</button>
+      <button class="btn pri" id="f-upload" type="button"><span class="material-icons-round">upload</span>رفع ملف</button>
+      <input id="f-input" type="file" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.mp3,.m4a,.wav,.ogg,.aac,.mp4,.webm,.mov,.mkv,.zip,.7z">
+    </div>
+    <div id="uploads"></div>
+    <nav class="crumb" id="crumb"></nav>
+    <ul class="grid" id="list"></ul>
+    <div class="state" id="state"></div>
+  </section>
+</main>
+<div class="wjf"><div class="toast" id="toast" role="status"></div></div>
+
+<script src="../assets/js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="admin.js?v=26.12.11"></script>
+</body>
+</html>

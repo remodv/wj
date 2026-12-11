@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#0b1f4a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="واجبات باچر">
-<link rel="canonical" href="https://post.rmsup.site/">
-<link rel="icon" type="image/png" sizes="512x512" href="images/icon.png">
+<link rel="canonical" href="https://wj.rmsup.site/">
+<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 
@@ -21,15 +21,17 @@
 <meta property="og:site_name" content="واجبات باچر">
 <meta property="og:title" content="واجبات باچر | منشور الواجبات اليومي">
 <meta property="og:description" content="جهّز منشور الواجبات وجدول الدروس والامتحانات في دقيقة، وانسخه إلى قناتك على تيليجرام.">
-<meta property="og:url" content="https://post.rmsup.site/">
-<meta property="og:image" content="https://post.rmsup.site/images/icon.png">
+<meta property="og:url" content="https://wj.rmsup.site/">
+<meta property="og:image" content="https://wj.rmsup.site/images/icon-512.png">
 <meta property="og:image:alt" content="شعار واجبات باچر">
 <meta name="twitter:card" content="summary">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://post.rmsup.site/","inLanguage":"ar"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://wj.rmsup.site/","inLanguage":"ar"}</script>
 
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=26.12.04">
+<link rel="stylesheet" href="assets/css/styles.css?v=26.12.11">
+<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.11">
+<link rel="stylesheet" href="assets/css/files.css?v=26.12.11">
 </head>
 <body data-v="home">
 
@@ -37,12 +39,10 @@
 
 <div class="topwrap">
 <header class="top">
-  <a class="brand" href="./" aria-label="واجبات باچر - الصفحة الرئيسية"><img src="images/icon.png" alt="" width="36" height="36">واجبات باچر</a>
+  <a class="brand" href="./" aria-label="واجبات باچر - الصفحة الرئيسية"><img src="images/logo-mark.webp" alt="" width="36" height="36">واجبات باچر</a>
   <div class="tools">
     <button class="icon-btn" id="install-btn" type="button" hidden aria-label="تثبيت التطبيق"><span class="material-icons-round">download</span></button>
-    <button class="icon-btn admin-only" id="exit-admin" type="button" aria-label="الخروج من وضع المدير" onclick="askLogout()"><span class="material-icons-round">logout</span></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر" onclick="toggleTheme()"></button>
-    <button class="icon-btn" id="lock-btn" type="button" aria-label="دخول المدير" onclick="openAdmin()"><span class="material-icons-round">lock</span></button>
   </div>
 </header>
 <div id="netnote" class="netnote" hidden><span class="material-icons-round" aria-hidden="true">cloud_off</span><span id="netnote-text"></span></div>
@@ -51,13 +51,15 @@
 <main id="main">
 <section id="view-home" class="view on">
   <div class="profile">
-    <img class="avatar" src="images/icon.png" alt="شعار واجبات باچر" width="96" height="96">
+    <img class="avatar" src="images/logo-full.webp" alt="شعار واجبات باچر" width="96" height="96">
     <h1>واجبات باچر</h1>
     <p class="sub">منشور الجدول والواجبات والامتحانات لقناتك</p>
   </div>
 
   <button class="btn cta-new" type="button" onclick="start()"><span class="material-icons-round">edit_note</span>منشور جديد</button>
-  <a class="btn pri big cta-print" href="gen/"><span class="material-icons-round">print</span>تجهيز جدول للطباعة</a>
+  <button class="btn pri big cta-print" type="button" onclick="tab('gen')"><span class="material-icons-round">print</span>تجهيز الجدول للطباعة</button>
+  <button class="btn pri big cta-print" type="button" onclick="tab('files')"><span class="material-icons-round">folder</span>الملفات</button>
+  <a class="btn big cta-print cta-admin" href="admin/"><span class="material-icons-round">admin_panel_settings</span>الإدارة</a>
   <button class="btn ghost admin-only" type="button" onclick="openMgr()" style="margin:0 12px 14px;width:calc(100% - 24px)"><span class="material-icons-round">settings</span>إدارة البيانات</button>
   <div class="group">
     <div class="row static">
@@ -77,12 +79,15 @@
 
   <div class="sect"><h2 class="sect-h">عن الأداة</h2></div>
   <div class="group about">
-    <p>يعرض المنشور اليوم والتاريخ، والدروس الستة في جدول ذلك اليوم، والواجبات والامتحانات مرتبة حسب المادة، واسم الناشر ومنصبه ويوزره للتواصل.</p>
+    <p>أداة لقناة واجبات باچر على تيليجرام: تجهّز منشور الواجبات والامتحانات اليومي، وتعرض مواعيد الامتحانات، وتجهّز جدول الدروس للطباعة، وتحفظ ملخصات الدروس في الملفات لتشاهدها أو تحمّلها.</p>
     <details><summary>كيف أنشئ منشوراً؟</summary><p>اضغط «منشور جديد» وانتقل بين الخطوات الخمس، ثم اضغط «توليد المنشور» وانسخه.</p></details>
-    <details><summary>هل أحتاج حساباً للاستخدام؟</summary><p>لا، يكفي فتح الصفحة. وتعمل دون إنترنت بعد أول فتح، بآخر بيانات محفوظة في الجهاز.</p></details>
+    <details><summary>ماذا في تبويب الجدول؟</summary><p>تختار المادة لكل حصة من القائمة، ثم تطبع الورقة أو تحفظها بصيغة PDF.</p></details>
+    <details><summary>ماذا في تبويب الملفات؟</summary><p>ملخصات الدروس مرتبة في مجلدات. يمكنك معاينة ملفات PDF والتنقل بين صفحاتها وتكبيرها باللمس، أو تحميل أي ملف مباشرة.</p></details>
+    <details><summary>هل أحتاج حساباً للاستخدام؟</summary><p>لا، يكفي فتح الصفحة. الحساب مخصص للمدير فقط لإدارة الجدول والبيانات والملفات.</p></details>
+    <details><summary>هل تعمل الأداة دون إنترنت؟</summary><p>نعم، يعمل المنشور والجدول بآخر بيانات محفوظة في الجهاز بعد أول فتح. أما الملفات فتحتاج إلى اتصال بالإنترنت.</p></details>
     <details><summary>هل يظهر المنشور من اليمين إلى اليسار في تيليجرام؟</summary><p>نعم، يُنسخ النص مع علامات الاتجاه، فتظهر الفواصل والأرقام والوسوم بالترتيب الصحيح.</p></details>
   </div>
-  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.04</b> · برمجة وتطوير : رضا محمد</div>
+  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.11</b><br>إعداد وبرمجة : رضا محمد</div>
 </section>
 
 <section id="view-appts" class="view">
@@ -143,6 +148,8 @@
       <div class="day-note" id="day-note-6" hidden></div><div class="bubble" id="result"></div></div>
 </section>
 
+<section class="view" id="view-gen" aria-label="الجدول"><iframe id="gen-frame" data-src="assets/print/index.html?embed=1" title="جدول الطباعة"></iframe></section>
+<section class="view" id="view-files" aria-label="الملفات"><div id="wjf-home"></div></section>
 </main>
 <nav class="bar"><div class="bar-in">
   <button class="btn ghost" id="b-prev"></button>
@@ -154,6 +161,8 @@
   <button class="tab on" data-tab="home" type="button" onclick="tab('home')"><span class="material-icons-round">home</span>الرئيسية</button>
   <button class="tab" data-tab="new" type="button" onclick="start()"><span class="material-icons-round">edit_note</span>منشور</button>
   <button class="tab" data-tab="appts" type="button" onclick="tab('appts')"><span class="material-icons-round">event</span>المواعيد</button>
+  <button class="tab" data-tab="gen" type="button" onclick="tab('gen')"><span class="material-icons-round">calendar_view_week</span>الجدول</button>
+  <button class="tab" data-tab="files" type="button" onclick="tab('files')"><span class="material-icons-round">folder</span>الملفات</button>
 </nav>
 <div class="drawer-bg" id="drawer-bg" onclick="closeSheet()">
   <div class="drawer" onclick="event.stopPropagation()">
@@ -253,6 +262,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/app.js?v=26.12.04" defer></script>
+<script src="assets/js/app.js?v=26.12.11" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="assets/js/files-core.js?v=26.12.11" defer></script>
+<script src="assets/js/nav-extra.js?v=26.12.11" defer></script>
 </body>
 </html>

@@ -6,34 +6,34 @@
 <title>تجهيز جدول الدروس للطباعة | واجبات باچر</title>
 <meta name="description" content="جدول الدروس الأسبوعي للطباعة: اختر المادة من القائمة لكل حصة وطبعه أو احفظه PDF.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#173e8a">
+<meta name="theme-color" content="#14609a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="جدول الطباعة">
-<link rel="canonical" href="https://post.rmsup.site/gen/">
-<link rel="icon" type="image/png" sizes="512x512" href="../images/icon.png">
-<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
-<link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="canonical" href="https://wj.rmsup.site/">
+<link rel="icon" type="image/png" sizes="512x512" href="../../images/icon-512.png">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
   :root {
-    --ink: #173e8a;
-    --ink-2: #2e5db0;
-    --gold: #c8a764;
-    --gold-2: #e4d6b0;
+    --ink: #14609a;
+    --ink-2: #1f7fb8;
+    --gold: #3ba7e0;
+    --gold-2: #a7d8f2;
     --paper: #ffffff;
     --cell: #ffffff;
     --field-bg: #ffffff;
-    --text: #0f2d66;
-    --chrome-text: #3d5684;
-    --page-bg: #e3ecfa;
-    --top-bg: #142f66;
+    --text: #0d4570;
+    --chrome-text: #2c475f;
+    --page-bg: #d3e8f7;
+    --top-bg: #176aa5;
     --font: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
     --s: 1;
   }
   html.dark {
-    --paper: #132a5e; --cell: #1b3770; --field-bg: #1b3770; --text: #edf1fa;
-    --chrome-text: #a9b8d6; --page-bg: #0b1a3d; --top-bg: #0b1a3d;
-    --gold: #d8b56a; --gold-2: #e6c98a; --ink: #173e8a;
+    --paper: #112539; --cell: #183a57; --field-bg: #183a57; --text: #f7fbfe;
+    --chrome-text: #c5d8e7; --page-bg: #07121d; --top-bg: #07121d;
+    --gold: #3ba7e0; --gold-2: #62bcec; --ink: #14609a; --ink-2: #3ba7e0;
   }
   * { box-sizing: border-box; }
   html { background: var(--page-bg); }
@@ -114,7 +114,7 @@
     cursor: pointer;
   }
   .btn.primary { background: var(--ink); color: #fff; }
-  html.dark .btn.primary { background: #d8b56a; color: #0b1a3d; }
+  html.dark .btn.primary { background: #3ba7e0; color: #04202f; }
   .theme-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; display: inline-grid; place-items: center; }
   .theme-btn:hover { background: rgba(255,255,255,.26); }
   .btn:hover { background: var(--ink-2); color: #fff; border-color: var(--ink-2); }
@@ -258,9 +258,9 @@
 
   @page { size: A4; margin: 0; }
   @media print {
-    :root, :root.dark { --paper:#FFFFFF; --cell:#fff; --field-bg:#fff; --text:#173e8a; --page-bg:#fff; }
+    :root, :root.dark { --paper:#FFFFFF; --cell:#fff; --field-bg:#fff; --text:#0d4570; --page-bg:#fff; --ink:#14609a; --ink-2:#1f7fb8; --gold:#3ba7e0; --gold-2:#a7d8f2; }
     html, body { background: #fff; height: 297mm; min-height: 0 !important; overflow: hidden; }
-    body { padding: 0; gap: 0; display: block; color: #173e8a; }
+    body { padding: 0; gap: 0; display: block; color: #0d4570; }
     .top, .toolbar, .cell-menu { display: none !important; }
     .stage { width: 210mm !important; height: 296.5mm !important; overflow: hidden; margin: 0; }
     .sheet { transform: none !important; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -271,7 +271,7 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="../" aria-label="الرجوع إلى الصفحة الرئيسية"><img src="../images/icon.png" alt="" width="36" height="36">واجبات باچر</a>
+  <a class="brand" href="../" aria-label="الرجوع إلى الصفحة الرئيسية"><img src="../../images/icon-512.png" alt="" width="36" height="36">واجبات باچر</a>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="theme-btn" type="button" id="theme-btn" aria-label="تبديل المظهر"><span class="material-icons-round" aria-hidden="true">dark_mode</span></button>
     <a class="home-link" href="../"><span class="material-icons-round" aria-hidden="true">home</span>الرئيسية</a>
@@ -512,6 +512,39 @@
   setScale();
   fitAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+</script>
+<style>
+.embedded header.top{display:none}
+.embedded body{padding-top:10px!important}
+.embedded .toolbar{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+.embedded .toolbar p{text-align:center}
+.embedded .toolbar .actions{width:100%}
+.embedded .toolbar .actions .btn{flex:1}
+</style>
+<script>
+(function(){
+  var embedded = location.search.indexOf("embed") > -1 || window.top !== window.self;
+  if (embedded) {
+    document.documentElement.classList.add("embedded");
+    var sync = function(){
+      try { document.documentElement.classList.toggle("dark", window.parent.document.documentElement.classList.contains("dark")); } catch (e) {}
+    };
+    sync();
+    try { new MutationObserver(sync).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+  }
+  function fit(){
+    var b = document.body;
+    b.style.zoom = "";
+    if (window.matchMedia("print").matches) return;
+    var w = document.documentElement.scrollWidth, avail = window.innerWidth - 16;
+    if (w > avail) b.style.zoom = (avail / w).toFixed(3);
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  window.addEventListener("beforeprint", function(){ document.body.style.zoom = ""; });
+  window.addEventListener("afterprint", fit);
+  fit();
+})();
 </script>
 </body>
 </html>

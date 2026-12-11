@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176AA5">
+<meta name="robots" content="noindex,nofollow">
+<title>الصفحة غير موجودة - 404 | واجبات باچر</title>
+<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.11">
+<style>
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;direction:rtl}
+.page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:inherit;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--top-btn);color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.icon-btn:hover{background:var(--top-btn-h)}
+.icon-btn .material-icons-round{font-size:24px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px calc(40px + env(safe-area-inset-bottom));animation:wjIn .6s cubic-bezier(.2,.8,.2,1) both}
+.code{font-size:64px;font-weight:800;color:var(--green);line-height:1;margin:0;letter-spacing:2px;font-variant-numeric:tabular-nums}
+h1{margin:10px 0 0;font-size:22px;font-weight:800}
+.actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px;margin-top:30px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;font:800 17px Cairo,sans-serif;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn .material-icons-round{font-size:22px}
+.btn.pri{background:var(--cta-bg);color:var(--cta-ink);border:0}
+.btn.alt{background:var(--paper);color:var(--ink);border:2px solid var(--green)}
+html.dark .btn.alt{border-color:#FFFFFF}
+@keyframes wjIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="page-top">
+  <a class="brand" href="./"><img src="images/logo-mark.webp" alt="">واجبات باچر</a>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر"><span class="material-icons-round">dark_mode</span></button>
+</header>
+<main>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>الصفحة غير موجودة - 404</h1>
+  <div class="actions">
+    <a class="btn pri" href="./"><span class="material-icons-round">home</span>الرئيسية</a>
+    <a class="btn alt" href="admin/"><span class="material-icons-round">admin_panel_settings</span>الإدارة</a>
+  </div>
+</main>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

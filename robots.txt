@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://post.rmsup.site/sitemap.xml
