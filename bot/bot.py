@@ -11,9 +11,10 @@
   pip install "python-telegram-bot>=21" httpx
 """
 
-import io
 import logging
 import os
+import re
+import tempfile
 from urllib.parse import quote
 
 import httpx
@@ -40,11 +41,15 @@ SB_URL = os.environ["SUPABASE_URL"].rstrip("/")
 SB_KEY = os.environ["SUPABASE_ANON_KEY"]
 BUCKET = "files"
 
-WELCOME = (
-    "مرحباً بك في بوت ملفات واجبات باچر\n"
-    "هنا تجد ما تحتاجه من ملفات\n\n"
-    "إعداد وبرمجة : رضا محمد"
+# Upper bound per list query, so a large folder cannot flood memory or Telegram's keyboard.
+MAX_ROWS = 200
+# Matches the 40 MB limit of the Supabase "files" bucket.
+MAX_FILE_BYTES = 40 * 1024 * 1024
+UUID_RE = re.compile(
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
 )
+
+WELCOME = "مرحباً بك في بوت ملفات واجبات باچر\nهنا تجد ما تحتاجه من ملفات\n\nإعداد وبرمجة : رضا محمد"
 FOLDER_PROMPT = "اختر ملفاً لتحميله"
 EMPTY = "لا توجد ملفات بعد"
 NOT_FOUND = "الملف غير متوفر حالياً"
@@ -56,10 +61,12 @@ ORDER = "pinned.desc,sort_order.asc,name.asc"
 
 # ---------- Supabase ----------
 
+
 async def sb_get(client: httpx.AsyncClient, table: str, params: dict) -> list:
+    query = {"select": "*", "limit": str(MAX_ROWS), **params}
     r = await client.get(
         f"{SB_URL}/rest/v1/{table}",
-        params={"select": "*", **params},
+        params=query,
         headers=HEADERS,
         timeout=15,
     )
@@ -68,6 +75,7 @@ async def sb_get(client: httpx.AsyncClient, table: str, params: dict) -> list:
 
 
 # ---------- مساعدات العرض ----------
+
 
 def strip_ext(name: str) -> str:
     i = name.rfind(".")
@@ -82,8 +90,12 @@ def file_name(row: dict) -> str:
 
 
 def build_markup(folders: list, files: list, back: bool) -> InlineKeyboardMarkup:
-    rows = [[InlineKeyboardButton(f"📁 {f['name']}", callback_data=f"f:{f['id']}")] for f in folders]
-    rows += [[InlineKeyboardButton(strip_ext(x["name"]), callback_data=f"d:{x['id']}")] for x in files]
+    rows = [
+        [InlineKeyboardButton(f"📁 {f['name']}", callback_data=f"f:{f['id']}")] for f in folders
+    ]
+    rows += [
+        [InlineKeyboardButton(strip_ext(x["name"]), callback_data=f"d:{x['id']}")] for x in files
+    ]
     if back:
         rows.append([InlineKeyboardButton("⬅️ رجوع", callback_data="root")])
     return InlineKeyboardMarkup(rows)
@@ -97,6 +109,8 @@ async def root_view(client: httpx.AsyncClient):
 
 
 async def folder_view(client: httpx.AsyncClient, folder_id: str):
+    if not UUID_RE.match(folder_id):
+        return await root_view(client)
     folder = await sb_get(client, "folders", {"id": f"eq.{folder_id}"})
     if not folder:
         return await root_view(client)
@@ -107,6 +121,7 @@ async def folder_view(client: httpx.AsyncClient, folder_id: str):
 
 
 # ---------- المعالجات ----------
+
 
 async def send_root(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     client = context.application.bot_data["http"]
@@ -133,6 +148,10 @@ async def edit(query, text: str, markup: InlineKeyboardMarkup) -> None:
 
 async def send_file(context: ContextTypes.DEFAULT_TYPE, chat_id: int, file_id: str) -> None:
     client = context.application.bot_data["http"]
+    if not UUID_RE.match(file_id):
+        await context.bot.send_message(chat_id, NOT_FOUND)
+        return
+
     rows = await sb_get(client, "files", {"id": f"eq.{file_id}"})
     if not rows:
         await context.bot.send_message(chat_id, NOT_FOUND)
@@ -142,13 +161,24 @@ async def send_file(context: ContextTypes.DEFAULT_TYPE, chat_id: int, file_id: s
     await context.bot.send_chat_action(chat_id, ChatAction.UPLOAD_DOCUMENT)
 
     url = f"{SB_URL}/storage/v1/object/public/{BUCKET}/{quote(row['storage_path'], safe='/')}"
-    r = await client.get(url, timeout=120)
-    r.raise_for_status()
-
-    await context.bot.send_document(
-        chat_id,
-        document=InputFile(io.BytesIO(r.content), filename=file_name(row)),
-    )
+    # Stream the download into a temporary file (spills to disk above 5 MB)
+    # instead of holding the whole body in memory.
+    with tempfile.SpooledTemporaryFile(max_size=5 * 1024 * 1024) as buf:
+        async with client.stream("GET", url, timeout=120) as r:
+            r.raise_for_status()
+            total = 0
+            async for chunk in r.aiter_bytes():
+                total += len(chunk)
+                if total > MAX_FILE_BYTES:
+                    log.warning("File %s exceeds the size limit", file_id)
+                    await context.bot.send_message(chat_id, SERVICE_ERROR)
+                    return
+                buf.write(chunk)
+        buf.seek(0)
+        await context.bot.send_document(
+            chat_id,
+            document=InputFile(buf, filename=file_name(row)),
+        )
 
 
 async def on_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -167,6 +197,7 @@ async def on_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             await edit(query, text, markup)
         elif data.startswith("d:"):
             await send_file(context, chat_id, data[2:])
+        # Unknown callback data is ignored on purpose.
     except httpx.HTTPError:
         log.exception("Supabase request failed")
         await context.bot.send_message(chat_id, SERVICE_ERROR)
@@ -177,6 +208,7 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 # ---------- التشغيل ----------
+
 
 async def post_init(application: Application) -> None:
     application.bot_data["http"] = httpx.AsyncClient()
