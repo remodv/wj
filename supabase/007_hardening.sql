@@ -49,7 +49,6 @@ grant  execute on function public.save_schedule(text, integer, text[]) to authen
 revoke execute on function public.check_admin(text) from public, anon;
 grant  execute on function public.check_admin(text) to authenticated;
 revoke execute on function public._admin_check(text) from public, anon;
-grant  execute on function public._admin_check(text) to authenticated;
 
 commit;
 
