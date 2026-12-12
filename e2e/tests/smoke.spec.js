@@ -18,7 +18,7 @@ test("home page loads and shows the bottom tabs", async ({ page }) => {
 test("files page renders its content", async ({ page }) => {
   const errors = trackPageErrors(page);
   await page.goto("/files/");
-  await expect(page.locator("#wjf-root").locator("*").first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator("#wjf-root :visible").first()).toBeVisible({ timeout: 15_000 });
   expect(errors).toEqual([]);
 });
 
