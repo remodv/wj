@@ -318,7 +318,9 @@ async function openPdf(f) {
       url: fileUrl(f),
       cMapUrl: PDFJS + "cmaps/",
       cMapPacked: true,
-      standardFontDataUrl: PDFJS + "standard_fonts/"
+      standardFontDataUrl: PDFJS + "standard_fonts/",
+      // Security: disable eval-based code paths in PDF.js (mitigates CVE-2024-4367).
+      isEvalSupported: false
     }).promise;
     page = 1; z = 1;
     await renderPage(null);

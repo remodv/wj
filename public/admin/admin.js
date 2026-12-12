@@ -453,13 +453,17 @@ $("f-input").addEventListener("change", async e => {
   await loadFiles();
 });
 
-function uploadRaw(path, file, onProgress) {
-  return new Promise(async (resolve, reject) => {
-    const { data } = await sb.auth.getSession();
+async function uploadRaw(path, file, onProgress) {
+  const { data, error } = await sb.auth.getSession();
+  if (error) throw error;
+  const token = data && data.session ? data.session.access_token : null;
+  if (!token) throw new Error("no session");
+
+  return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest();
     x.open("POST", `${SB_URL}/storage/v1/object/${BUCKET}/${path}`);
     x.setRequestHeader("apikey", SB_KEY);
-    x.setRequestHeader("Authorization", "Bearer " + data.session.access_token);
+    x.setRequestHeader("Authorization", "Bearer " + token);
     x.setRequestHeader("x-upsert", "false");
     if (file.type) x.setRequestHeader("Content-Type", file.type);
     x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
