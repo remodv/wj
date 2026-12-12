@@ -43,3 +43,7 @@ jobs:
         run: ruff format --check bot
       - name: Unit tests
         run: python -m pytest -q
+      - name: Dependency vulnerability audit
+        run: |
+          python -m pip install pip-audit==2.10.1
+          pip-audit -r bot/requirements.txt

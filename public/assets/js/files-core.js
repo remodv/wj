@@ -1,8 +1,19 @@
 "use strict";
 (() => {
 const TYPE = { pdf: "ملف PDF", image: "صورة", audio: "ملف صوتي", video: "فيديو", zip: "أرشيف ZIP", "7z": "أرشيف 7z" };
-const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+// PDF.js 4.x is shipped as ES modules. Pinned version; loaded on first preview only.
+const PDFJS_ROOT = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
+let pdfLibPromise = null;
+function loadPdfLib() {
+  if (!pdfLibPromise) {
+    pdfLibPromise = import(PDFJS_ROOT + "build/pdf.min.mjs").then(lib => {
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_ROOT + "build/pdf.worker.min.mjs";
+      return lib;
+    });
+    pdfLibPromise.catch(() => { pdfLibPromise = null; });
+  }
+  return pdfLibPromise;
+}
 
 const el = (t, a = {}, ...k) => {
   const e = document.createElement(t);
@@ -314,11 +325,12 @@ async function openPdf(f) {
   pv.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => pv.classList.add("open")));
   try {
+    const pdfjsLib = await loadPdfLib();
     doc = await pdfjsLib.getDocument({
       url: fileUrl(f),
-      cMapUrl: PDFJS + "cmaps/",
+      cMapUrl: PDFJS_ROOT + "cmaps/",
       cMapPacked: true,
-      standardFontDataUrl: PDFJS + "standard_fonts/",
+      standardFontDataUrl: PDFJS_ROOT + "standard_fonts/",
       // Security: disable eval-based code paths in PDF.js (mitigates CVE-2024-4367).
       isEvalSupported: false
     }).promise;

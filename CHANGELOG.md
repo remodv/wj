@@ -2,6 +2,39 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.12.21
+
+This release is a quality and documentation pass. The look and layout are unchanged.
+
+### Security
+- Added response headers on the live site: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`, applied in Cloudflare (Response Header Transform Rules).
+- Added `Content-Security-Policy-Report-Only` in Cloudflare. It logs violations without blocking anything. It is not enforced yet.
+- The CI pipeline now runs `pip-audit` against the bot's runtime dependencies.
+
+### Quality
+- Added a visible keyboard focus style (`:focus-visible`) to all interactive elements.
+- Added Open Graph and Twitter card tags to the files page.
+
+### Documentation
+- Added a `LICENSE` file (MIT).
+- Added `README.ar.md`, an Arabic overview of the project.
+- Added a release checklist to `CONTRIBUTING.md`.
+
+### Changed in code
+- PDF.js upgraded from 3.11.174 to 4.10.38, loaded as an ES module from jsDelivr on the first preview. This removes the old CVE-2024-4367 exposure in the bundled version.
+- Inline `onclick`, `onchange`, and `onkeydown` handlers were replaced with `data-*` attributes and one delegated listener in `assets/js/click-actions.js`.
+- The inline scripts in the files page and the print page were moved to `assets/js/files-mount.js` and `assets/js/print.js`.
+- The new files are in the service worker precache list.
+
+### Testing
+- Added Playwright smoke tests in `e2e/` (home, files, print page, PDF.js module), run by `.github/workflows/e2e.yml` on every pull request.
+- Added Lighthouse CI (`lighthouserc.json`, `.github/workflows/lighthouse.yml`) on the live site, weekly and on demand. Accessibility and SEO are errors; performance and best practices are warnings.
+- Added `.github/workflows/db-checks.yml`, a manual workflow that runs the Supabase permission checks against a staging project, using the `staging` environment secrets.
+
+### Still open
+- `public/assets/js/app.js` (about 1,500 lines) is kept as one file for now. It is planned to be split later, in small steps.
+- The Content-Security-Policy can be tightened after this release. Scripts no longer need `'unsafe-inline'` or `'unsafe-eval'`. Styles still need `'unsafe-inline'` because of inline style attributes. `worker-src` must include `https://cdn.jsdelivr.net` for PDF.js.
+
 ## 26.12.12.14
 
 This release is a security, quality, and documentation pass. The look and layout of the website are unchanged.
@@ -35,7 +68,6 @@ This release is a security, quality, and documentation pass. The look and layout
 ### Not changed on purpose
 - `supabase/001_auth_admin.sql` still contains the placeholder admin UUID. The live database already has the correct value, so the file is kept as a template for fresh projects.
 - The PDF.js version was not upgraded in this release, because a new version needs full testing of PDF viewing.
-- No `LICENSE` file has been added yet. This decision belongs to the project owner.
 
 ## Earlier releases
 

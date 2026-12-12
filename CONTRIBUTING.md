@@ -29,6 +29,18 @@ Versions use the form `YY.MM.DD.N`, for example `26.12.12.14`. Each release upda
 
 The cache name must change with every release. Otherwise returning visitors may keep old files.
 
+## Release checklist
+
+Before publishing a new version, confirm each item:
+
+- [ ] The version is updated in the footer of `public/index.html`, in every `?v=` query, and in the cache name in `public/sw.js`.
+- [ ] `public/sitemap.xml` has an updated `lastmod` for any page that changed.
+- [ ] `CHANGELOG.md` has a new entry at the top.
+- [ ] The quality workflow passes.
+- [ ] The home page, the post page, the schedule (gen) page, the files page, and the admin page were tested on a phone.
+- [ ] A PDF opens in the files page preview.
+- [ ] Admin login and one save were tested.
+
 ## Commit messages
 
 Use a short, specific subject in the imperative mood, for example:

@@ -1,0 +1,11 @@
+{
+  "name": "wj-e2e",
+  "private": true,
+  "description": "Browser smoke tests for wj.rmsup.site",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

@@ -29,9 +29,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://wj.rmsup.site/","inLanguage":"ar"}</script>
 
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=26.12.12.14">
-<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.12.14">
-<link rel="stylesheet" href="assets/css/files.css?v=26.12.12.14">
+<link rel="stylesheet" href="assets/css/styles.css?v=26.12.12.21">
+<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.12.21">
+<link rel="stylesheet" href="assets/css/files.css?v=26.12.12.21">
 </head>
 <body data-v="home">
 
@@ -42,7 +42,7 @@
   <a class="brand" href="./" aria-label="واجبات باچر - الصفحة الرئيسية"><img src="images/logo.webp" alt="" width="36" height="36">واجبات باچر</a>
   <div class="tools">
     <button class="icon-btn" id="install-btn" type="button" hidden aria-label="تثبيت التطبيق"><span class="material-icons-round">download</span></button>
-    <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر" onclick="toggleTheme()"></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر" data-act="toggleTheme"></button>
   </div>
 </header>
 <div id="netnote" class="netnote" hidden><span class="material-icons-round" aria-hidden="true">cloud_off</span><span id="netnote-text"></span></div>
@@ -56,11 +56,11 @@
     <p class="sub">منشور الجدول والواجبات والامتحانات لقناتك</p>
   </div>
 
-  <button class="btn cta-new" type="button" onclick="start()"><span class="material-icons-round">edit_note</span>منشور جديد</button>
-  <button class="btn pri big cta-print" type="button" onclick="tab('gen')"><span class="material-icons-round">print</span>تجهيز الجدول للطباعة</button>
-  <button class="btn pri big cta-print" type="button" onclick="tab('files')"><span class="material-icons-round">folder</span>الملفات</button>
+  <button class="btn cta-new" type="button" data-act="start"><span class="material-icons-round">edit_note</span>منشور جديد</button>
+  <button class="btn pri big cta-print" type="button" data-act="tab" data-args='["gen"]'><span class="material-icons-round">print</span>تجهيز الجدول للطباعة</button>
+  <button class="btn pri big cta-print" type="button" data-act="tab" data-args='["files"]'><span class="material-icons-round">folder</span>الملفات</button>
   <a class="btn big cta-print cta-admin" href="admin/"><span class="material-icons-round">admin_panel_settings</span>الإدارة</a>
-  <button class="btn ghost admin-only" type="button" onclick="openMgr()" style="margin:0 12px 14px;width:calc(100% - 24px)"><span class="material-icons-round">settings</span>إدارة البيانات</button>
+  <button class="btn ghost admin-only" type="button" data-act="openMgr" style="margin:0 12px 14px;width:calc(100% - 24px)"><span class="material-icons-round">settings</span>إدارة البيانات</button>
   <div class="group">
     <div class="row static">
       <span class="ico soft"><span class="material-icons-round">event</span></span>
@@ -71,8 +71,8 @@
   <div class="sect">
     <h2 class="sect-h">المواعيد</h2>
     <span>
-      <button class="link admin-only" type="button" onclick="openApptForm(null)">إضافة</button>
-      <button class="link" type="button" onclick="tab('appts')">عرض الكل</button>
+      <button class="link admin-only" type="button" data-act="openApptForm" data-args='[null]'>إضافة</button>
+      <button class="link" type="button" data-act="tab" data-args='["appts"]'>عرض الكل</button>
     </span>
   </div>
   <div class="group"><ul class="appt-list" id="appt-list"></ul></div>
@@ -87,13 +87,13 @@
     <details><summary>هل تعمل الأداة دون إنترنت؟</summary><p>نعم، يعمل المنشور والجدول بآخر بيانات محفوظة في الجهاز بعد أول فتح. أما الملفات فتحتاج إلى اتصال بالإنترنت.</p></details>
     <details><summary>هل يظهر المنشور من اليمين إلى اليسار في تيليجرام؟</summary><p>نعم، يُنسخ النص مع علامات الاتجاه، فتظهر الفواصل والأرقام والوسوم بالترتيب الصحيح.</p></details>
   </div>
-  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.12.14</b><br>إعداد وبرمجة : رضا محمد</div>
+  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.12.21</b><br>إعداد وبرمجة : رضا محمد</div>
 </section>
 
 <section id="view-appts" class="view">
   <h2 class="page-title">المواعيد</h2>
   <div class="sect"><span>من الأقرب إلى الأبعد</span>
-    <span><button class="link admin-only" type="button" onclick="openApptForm(null)">إضافة</button></span></div>
+    <span><button class="link admin-only" type="button" data-act="openApptForm" data-args='[null]'>إضافة</button></span></div>
   <div class="group"><ul class="appt-list" id="all-appt-list"></ul></div>
   <p class="credit">برمجة وتطوير : رضا محمد</p>
 </section>
@@ -104,18 +104,18 @@
 
   <div class="step panel" id="step-1">
     <div class="datebar">
-      <button class="dnav" type="button" onclick="shiftDay(-1)" aria-label="اليوم السابق"><span class="material-icons-round">chevron_right</span>اليوم السابق</button>
-      <button class="dcur" type="button" onclick="pickDate()" aria-label="اختيار تاريخ من التقويم">
+      <button class="dnav" type="button" data-act="shiftDay" data-args='[-1]' aria-label="اليوم السابق"><span class="material-icons-round">chevron_right</span>اليوم السابق</button>
+      <button class="dcur" type="button" data-act="pickDate" aria-label="اختيار تاريخ من التقويم">
         <b id="d-day"></b><span id="d-full"></span>
         <span class="dcal"><span class="material-icons-round">calendar_month</span>اختيار من التقويم</span>
       </button>
-      <button class="dnav" type="button" onclick="shiftDay(1)" aria-label="اليوم التالي"><span class="material-icons-round">chevron_left</span>اليوم التالي</button>
+      <button class="dnav" type="button" data-act="shiftDay" data-args='[1]' aria-label="اليوم التالي"><span class="material-icons-round">chevron_left</span>اليوم التالي</button>
     </div>
     <div class="day-note" id="day-note" hidden></div>
-    <input type="date" id="g-date" class="sr-date" onchange="datePicked()" tabindex="-1" aria-hidden="true">
+    <input type="date" id="g-date" class="sr-date" data-on-change="datePicked" tabindex="-1" aria-hidden="true">
     <div class="quick" style="margin:16px 0 0;justify-content:center">
-      <button class="chip" data-off="0" onclick="setDate(0)">اليوم</button>
-      <button class="chip" data-off="1" onclick="setDate(1)">غداً</button>
+      <button class="chip" data-off="0" data-act="setDate" data-args='[0]'>اليوم</button>
+      <button class="chip" data-off="1" data-act="setDate" data-args='[1]'>غداً</button>
     </div>
   </div>
 
@@ -123,19 +123,19 @@
       <div class="day-note" id="day-note-2" hidden></div>
     <p class="hint" style="margin:0"><span class="material-icons-round">touch_app</span>انقر على المادة لاختيارها من القائمة، أو على القلم للكتابة بنفسك.</p>
     <div class="periods" id="u-lessons"></div>
-    <button class="btn ghost big admin-only" id="save-sched" type="button" onclick="saveSchedule()" disabled style="margin-top:16px"><span class="material-icons-round">save</span><span id="save-label">حفظ في قاعدة البيانات</span></button>
+    <button class="btn ghost big admin-only" id="save-sched" type="button" data-act="saveSchedule" disabled style="margin-top:16px"><span class="material-icons-round">save</span><span id="save-label">حفظ في قاعدة البيانات</span></button>
   </div>
 
   <div class="step panel" id="step-3">
     <div class="empty" id="hw-empty"><span class="material-icons-round">edit_note</span>لا توجد واجبات بعد</div>
     <div id="hw-list"></div>
-    <button class="btn ghost big" onclick="addBox('hw')"><span class="material-icons-round">add</span>إضافة واجب</button>
+    <button class="btn ghost big" data-act="addBox" data-args='["hw"]'><span class="material-icons-round">add</span>إضافة واجب</button>
   </div>
 
   <div class="step panel" id="step-4">
     <div class="empty" id="ex-empty"><span class="material-icons-round">quiz</span>لا توجد امتحانات بعد</div>
     <div id="ex-list"></div>
-    <button class="btn ghost big" onclick="addBox('ex')"><span class="material-icons-round">add</span>إضافة امتحان</button>
+    <button class="btn ghost big" data-act="addBox" data-args='["ex"]'><span class="material-icons-round">add</span>إضافة امتحان</button>
   </div>
 
   <div class="step panel" id="step-5">
@@ -158,26 +158,26 @@
 
 <nav class="tabbar" aria-label="التنقل">
   <span class="tab-ind" id="tab-ind"></span>
-  <button class="tab on" data-tab="home" type="button" onclick="tab('home')"><span class="material-icons-round">home</span>الرئيسية</button>
-  <button class="tab" data-tab="new" type="button" onclick="start()"><span class="material-icons-round">edit_note</span>منشور</button>
-  <button class="tab" data-tab="appts" type="button" onclick="tab('appts')"><span class="material-icons-round">event</span>المواعيد</button>
-  <button class="tab" data-tab="gen" type="button" onclick="tab('gen')"><span class="material-icons-round">calendar_view_week</span>الجدول</button>
-  <button class="tab" data-tab="files" type="button" onclick="tab('files')"><span class="material-icons-round">folder</span>الملفات</button>
+  <button class="tab on" data-tab="home" type="button" data-act="tab" data-args='["home"]'><span class="material-icons-round">home</span>الرئيسية</button>
+  <button class="tab" data-tab="new" type="button" data-act="start"><span class="material-icons-round">edit_note</span>منشور</button>
+  <button class="tab" data-tab="appts" type="button" data-act="tab" data-args='["appts"]'><span class="material-icons-round">event</span>المواعيد</button>
+  <button class="tab" data-tab="gen" type="button" data-act="tab" data-args='["gen"]'><span class="material-icons-round">calendar_view_week</span>الجدول</button>
+  <button class="tab" data-tab="files" type="button" data-act="tab" data-args='["files"]'><span class="material-icons-round">folder</span>الملفات</button>
 </nav>
-<div class="drawer-bg" id="drawer-bg" onclick="closeSheet()">
-  <div class="drawer" onclick="event.stopPropagation()">
+<div class="drawer-bg" id="drawer-bg" data-act="closeSheet">
+  <div class="drawer" data-stop="">
     <div class="grab"></div>
     <h2 id="drawer-title">اختر المادة</h2>
     <div class="opts" id="opts"></div>
   </div>
 </div>
-<div class="drawer-bg" id="admin-bg" onclick="closeAdmin()">
-  <div class="drawer" onclick="event.stopPropagation()">
+<div class="drawer-bg" id="admin-bg" data-act="closeAdmin">
+  <div class="drawer" data-stop="">
     <div class="grab"></div>
     <h2>دخول المدير</h2>
-    <div class="field"><label for="admin-pw">كلمة المرور</label><input type="password" id="admin-pw" autocomplete="off" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+    <div class="field"><label for="admin-pw">كلمة المرور</label><input type="password" id="admin-pw" autocomplete="off" data-on-keydown="adminLogin" data-key="Enter"></div>
     <p class="hint" id="admin-msg" style="margin:0 0 14px;min-height:22px;color:var(--danger)"></p>
-    <button class="btn pri big" id="admin-go" type="button" onclick="adminLogin()"><span class="material-icons-round">lock_open</span>دخول</button>
+    <button class="btn pri big" id="admin-go" type="button" data-act="adminLogin"><span class="material-icons-round">lock_open</span>دخول</button>
   </div>
 </div>
 <div class="drawer-bg" id="mgr-bg">
@@ -185,36 +185,36 @@
     <div class="grab"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <h2 style="margin:0">إدارة البيانات</h2>
-      <button class="icon-btn" type="button" aria-label="إغلاق" onclick="closeMgr()"><span class="material-icons-round">close</span></button>
+      <button class="icon-btn" type="button" aria-label="إغلاق" data-act="closeMgr"><span class="material-icons-round">close</span></button>
     </div>
     <div class="quick" style="margin:0 0 14px">
-      <button class="chip mgr-tab on" data-t="pubs" type="button" onclick="mgrSwitch('pubs')">الناشرون</button>
-      <button class="chip mgr-tab" data-t="roles" type="button" onclick="mgrSwitch('roles')">المناصب</button>
-      <button class="chip mgr-tab" data-t="subs" type="button" onclick="mgrSwitch('subs')">المواد</button>
+      <button class="chip mgr-tab on" data-t="pubs" type="button" data-act="mgrSwitch" data-args='["pubs"]'>الناشرون</button>
+      <button class="chip mgr-tab" data-t="roles" type="button" data-act="mgrSwitch" data-args='["roles"]'>المناصب</button>
+      <button class="chip mgr-tab" data-t="subs" type="button" data-act="mgrSwitch" data-args='["subs"]'>المواد</button>
     </div>
     <div id="mgr-body"></div>
     <p class="hint" id="mgr-hint" style="margin:0 0 14px"></p>
-    <button class="btn pri big" id="mgr-add" type="button" onclick="mgrForm(null)"><span class="material-icons-round">add</span><span id="mgr-add-label">إضافة</span></button>
+    <button class="btn pri big" id="mgr-add" type="button" data-act="mgrForm" data-args='[null]'><span class="material-icons-round">add</span><span id="mgr-add-label">إضافة</span></button>
   </div>
 </div>
 <div class="drawer-bg" id="appt-form-bg">
   <div class="drawer">
     <div class="grab"></div>
     <div class="sheet-title"><h2 id="appt-form-title">إضافة موعد</h2>
-      <button class="icon-btn" type="button" aria-label="إغلاق" onclick="closeApptForm()"><span class="material-icons-round">close</span></button></div>
+      <button class="icon-btn" type="button" aria-label="إغلاق" data-act="closeApptForm"><span class="material-icons-round">close</span></button></div>
     <div class="field"><label for="ap-title">عنوان الموعد</label><input type="text" id="ap-title" maxlength="80" placeholder="مثال: اختبار الفيزياء"></div>
     <div class="field"><label for="ap-date">التاريخ</label><input type="date" id="ap-date"></div>
     <p class="form-err" id="ap-err"></p>
     <div class="form-actions">
-      <button class="btn ghost" type="button" onclick="closeApptForm()">إلغاء</button>
-      <button class="btn pri" id="ap-save" type="button" onclick="saveAppt()">إضافة</button>
+      <button class="btn ghost" type="button" data-act="closeApptForm">إلغاء</button>
+      <button class="btn pri" id="ap-save" type="button" data-act="saveAppt">إضافة</button>
     </div>
   </div>
 </div>
 <div class="drawer-bg" id="appt-view-bg">
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="av-title">
     <div class="sheet-title"><h2 id="av-title"></h2>
-      <button class="icon-btn" type="button" aria-label="إغلاق" onclick="closeBg(document.getElementById('appt-view-bg'))"><span class="material-icons-round">close</span></button></div>
+      <button class="icon-btn" type="button" aria-label="إغلاق" data-act="closeBg" data-args='[{"byId":"appt-view-bg"}]'><span class="material-icons-round">close</span></button></div>
     <p class="av-date" id="av-date"></p>
     <div class="av-status"><span class="pill" id="av-pill"></span></div>
     <div class="av-actions" id="av-admin" hidden></div>
@@ -227,44 +227,44 @@
     <p class="upd-text">يجب تحديث التطبيق لمتابعة الاستخدام بأحدث نسخة.</p>
     <div class="upd-progress" id="upd-prog" hidden><div class="upd-fill" id="upd-fill"></div></div>
     <p class="upd-pct" id="upd-pct" hidden aria-live="polite">0%</p>
-    <button class="btn pri big" id="upd-go" type="button" onclick="startUpdate()">تحديث</button>
+    <button class="btn pri big" id="upd-go" type="button" data-act="startUpdate">تحديث</button>
   </div>
 </div>
 <div class="drawer-bg" id="info-bg" data-custom>
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="info-title">
-    <button class="x-close" type="button" aria-label="إغلاق" onclick="closeBg($('info-bg'))"><span class="material-icons-round">close</span></button>
+    <button class="x-close" type="button" aria-label="إغلاق" data-act="closeBg" data-args='[{"byId":"info-bg"}]'><span class="material-icons-round">close</span></button>
     <div class="upd-ico"><span class="material-icons-round" aria-hidden="true">admin_panel_settings</span></div>
     <h2 id="info-title" class="center-title">أنت بوضع المدير</h2>
     <p class="upd-text">وضع المدير مفعّل الآن، ويمكنك تعديل الجداول والمواعيد والبيانات.</p>
-    <div class="drawer-foot"><button class="btn ghost" type="button" onclick="closeBg($('info-bg'))">إغلاق</button></div>
+    <div class="drawer-foot"><button class="btn ghost" type="button" data-act="closeBg" data-args='[{"byId":"info-bg"}]'>إغلاق</button></div>
   </div>
 </div>
 <div class="drawer-bg" id="logout-bg" data-custom>
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="logout-title">
-    <button class="x-close" type="button" aria-label="إغلاق" onclick="closeBg($('logout-bg'))"><span class="material-icons-round">close</span></button>
+    <button class="x-close" type="button" aria-label="إغلاق" data-act="closeBg" data-args='[{"byId":"logout-bg"}]'><span class="material-icons-round">close</span></button>
     <div class="upd-ico"><span class="material-icons-round" aria-hidden="true">logout</span></div>
     <h2 id="logout-title" class="center-title">تسجيل الخروج من وضع المدير</h2>
     <p class="upd-text">ستحتاج إلى كلمة المرور مرة أخرى للدخول إلى وضع المدير.</p>
     <div class="form-actions">
-      <button class="btn ghost" type="button" onclick="closeBg($('logout-bg'))">إغلاق</button>
-      <button class="btn danger-solid" type="button" onclick="confirmLogout()"><span class="material-icons-round" aria-hidden="true">logout</span>تسجيل خروج</button>
+      <button class="btn ghost" type="button" data-act="closeBg" data-args='[{"byId":"logout-bg"}]'>إغلاق</button>
+      <button class="btn danger-solid" type="button" data-act="confirmLogout"><span class="material-icons-round" aria-hidden="true">logout</span>تسجيل خروج</button>
     </div>
   </div>
 </div>
 <div class="drawer-bg" id="offline-bg" data-custom>
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="off-title">
-    <button class="x-close" type="button" aria-label="إغلاق" onclick="closeBg($('offline-bg'))"><span class="material-icons-round">close</span></button>
+    <button class="x-close" type="button" aria-label="إغلاق" data-act="closeBg" data-args='[{"byId":"offline-bg"}]'><span class="material-icons-round">close</span></button>
     <div class="upd-ico"><span class="material-icons-round" aria-hidden="true">cloud_off</span></div>
     <h2 id="off-title" class="center-title">لا يوجد اتصال بالإنترنت</h2>
     <p class="upd-text" id="off-text">تُعرض آخر بيانات محفوظة من قاعدة البيانات.</p>
-    <div class="drawer-foot"><button class="btn pri" type="button" onclick="closeBg($('offline-bg'))">موافق</button></div>
+    <div class="drawer-foot"><button class="btn pri" type="button" data-act="closeBg" data-args='[{"byId":"offline-bg"}]'>موافق</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/app.js?v=26.12.12.14" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<script src="assets/js/files-core.js?v=26.12.12.14" defer></script>
-<script src="assets/js/nav-extra.js?v=26.12.12.14" defer></script>
+<script src="assets/js/app.js?v=26.12.12.21" defer></script>
+<script src="assets/js/files-core.js?v=26.12.12.21" defer></script>
+<script src="assets/js/nav-extra.js?v=26.12.12.21" defer></script>
+<script src="assets/js/click-actions.js?v=26.12.12.21" defer></script>
 </body>
 </html>
