@@ -23,4 +23,4 @@ I will reply as soon as I can, fix the problem, and credit you if you want that.
 
 ## Supported versions
 
-Only the latest release, currently `26.12.12.14`, receives security fixes.
+Only the latest release, currently `26.12.15.11`, receives security fixes.

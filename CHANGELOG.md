@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.15.11
+
+### Changed
+- Version bump. Includes the 26.12.14.10 fixes (home appointment order and admin save result) and the formatting of the minified CSS files and the service worker. No behaviour change in this release.
+
 ## 26.12.14.10
 
 ### Fixed
