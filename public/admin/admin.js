@@ -9,7 +9,7 @@ const RPC = {
   roles: { label: "منصب", save: "admin_save_role", del: "admin_delete_role" },
   pubs: { label: "ناشر", save: "admin_save_supervisor", del: "admin_delete_supervisor" }
 };
-const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً" };
+const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً", bad_data: "البيانات غير صالحة" };
 
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "wj-admin-auth", persistSession: true, autoRefreshToken: true } });
@@ -271,9 +271,11 @@ async function editAppt(a) {
   });
   if (!v) return;
   const args = { p_id: a ? a.id : null, p_title: v.title, p_date: v.date };
-  let { error } = await sb.rpc("admin_save_appointment", { pw: PW, ...args });
-  if (error) ({ error } = await sb.rpc("admin_save_appointment", args));
+  let { data, error } = await sb.rpc("admin_save_appointment", { pw: PW, ...args });
+  if (error) ({ data, error } = await sb.rpc("admin_save_appointment", args));
   if (error) { toast("تعذّر الحفظ: " + (error.message || ""), true); return; }
+  // The database returns a status string. Report success only for "saved".
+  if (data !== "saved") { toast(MSG[data] || "تعذّر الحفظ", true); return; }
   toast(a ? "تم حفظ التعديل" : "تمت إضافة الموعد");
   renderAppts();
 }

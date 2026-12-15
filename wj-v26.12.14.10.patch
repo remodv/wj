@@ -1,0 +1,180 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 50732af..27b4cc6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,12 @@
+ 
+ All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
+ 
++## 26.12.14.10
++
++### Fixed
++- Home page: appointments are now sorted by date before the five nearest are shown. Previously the first five stored items were shown and sorted afterwards, which could hide upcoming appointments.
++- Admin page: editing or adding an appointment now reports success only when the database returns `saved`. Other results (`wrong`, `locked`, `bad_data`) show the matching error message.
++
+ ## 26.12.12.21
+ 
+ This release is a quality and documentation pass. The look and layout are unchanged.
+diff --git a/public/404.html b/public/404.html
+index c47d096..42d6494 100644
+--- a/public/404.html
++++ b/public/404.html
+@@ -8,7 +8,7 @@
+ <title>الصفحة غير موجودة - 404 | واجبات باچر</title>
+ <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512-v2.png">
+ <link rel="stylesheet" href="fonts/fonts.css">
+-<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.12.21">
++<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.14.10">
+ <style>
+ body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;direction:rtl}
+ .page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
+diff --git a/public/admin/admin.js b/public/admin/admin.js
+index d07ec6b..01ed043 100644
+--- a/public/admin/admin.js
++++ b/public/admin/admin.js
+@@ -9,7 +9,7 @@ const RPC = {
+   roles: { label: "منصب", save: "admin_save_role", del: "admin_delete_role" },
+   pubs: { label: "ناشر", save: "admin_save_supervisor", del: "admin_delete_supervisor" }
+ };
+-const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً" };
++const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً", bad_data: "البيانات غير صالحة" };
+ 
+ const $ = id => document.getElementById(id);
+ const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "wj-admin-auth", persistSession: true, autoRefreshToken: true } });
+@@ -271,9 +271,11 @@ async function editAppt(a) {
+   });
+   if (!v) return;
+   const args = { p_id: a ? a.id : null, p_title: v.title, p_date: v.date };
+-  let { error } = await sb.rpc("admin_save_appointment", { pw: PW, ...args });
+-  if (error) ({ error } = await sb.rpc("admin_save_appointment", args));
++  let { data, error } = await sb.rpc("admin_save_appointment", { pw: PW, ...args });
++  if (error) ({ data, error } = await sb.rpc("admin_save_appointment", args));
+   if (error) { toast("تعذّر الحفظ: " + (error.message || ""), true); return; }
++  // The database returns a status string. Report success only for "saved".
++  if (data !== "saved") { toast(MSG[data] || "تعذّر الحفظ", true); return; }
+   toast(a ? "تم حفظ التعديل" : "تمت إضافة الموعد");
+   renderAppts();
+ }
+diff --git a/public/admin/index.html b/public/admin/index.html
+index cdd727a..2295e19 100644
+--- a/public/admin/index.html
++++ b/public/admin/index.html
+@@ -8,8 +8,8 @@
+ <title>واجبات باچر - الإدارة</title>
+ <link rel="icon" type="image/png" sizes="512x512" href="../images/logo.webp">
+ <link rel="stylesheet" href="../fonts/fonts.css">
+-<link rel="stylesheet" href="../assets/css/theme-sky.css?v=26.12.12.21">
+-<link rel="stylesheet" href="../assets/css/files.css?v=26.12.12.21">
++<link rel="stylesheet" href="../assets/css/theme-sky.css?v=26.12.14.10">
++<link rel="stylesheet" href="../assets/css/files.css?v=26.12.14.10">
+ <style>
+ body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;min-height:100dvh}
+ .page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
+@@ -93,6 +93,6 @@ main{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
+ <script src="../assets/js/theme.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+ <script src="../assets/js/config.js"></script>
+-<script src="admin.js?v=26.12.12.21"></script>
++<script src="admin.js?v=26.12.14.10"></script>
+ </body>
+ </html>
+diff --git a/public/assets/js/app.js b/public/assets/js/app.js
+index b465132..9a97a46 100644
+--- a/public/assets/js/app.js
++++ b/public/assets/js/app.js
+@@ -1164,7 +1164,8 @@ function apptCard(a, i) {
+   return li;
+ }
+ function renderHomeAppts() {
+-  const recent = sortAppts(appts.slice(0, 5));
++  // Sort everything by date first, so the five shown are the nearest ones.
++  const recent = sortAppts(appts).slice(0, 5);
+   $("appt-list").replaceChildren(
+     ...(recent.length
+       ? recent.map(apptCard)
+diff --git a/public/assets/print/index.html b/public/assets/print/index.html
+index 09e8828..bee47fb 100644
+--- a/public/assets/print/index.html
++++ b/public/assets/print/index.html
+@@ -335,6 +335,6 @@
+ .embedded .toolbar .actions .btn{flex:1}
+ </style>
+ 
+-<script src="../js/print.js?v=26.12.12.21" defer></script>
++<script src="../js/print.js?v=26.12.14.10" defer></script>
+ </body>
+ </html>
+diff --git a/public/files/index.html b/public/files/index.html
+index 28800e4..4e22cd3 100644
+--- a/public/files/index.html
++++ b/public/files/index.html
+@@ -21,8 +21,8 @@
+ <link rel="icon" type="image/png" sizes="512x512" href="../images/icon-512-v2.png">
+ <link rel="stylesheet" href="../fonts/fonts.css">
+ <link rel="stylesheet" href="../assets/css/styles.css">
+-<link rel="stylesheet" href="../assets/css/theme-sky.css?v=26.12.12.21">
+-<link rel="stylesheet" href="../assets/css/files.css?v=26.12.12.21">
++<link rel="stylesheet" href="../assets/css/theme-sky.css?v=26.12.14.10">
++<link rel="stylesheet" href="../assets/css/files.css?v=26.12.14.10">
+ <style>
+ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;direction:rtl}
+ .page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
+@@ -45,7 +45,7 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-famil
+ </main>
+ <script src="../assets/js/theme.js"></script>
+ <script src="../assets/js/config.js"></script>
+-<script src="../assets/js/files-core.js?v=26.12.12.21"></script>
+-<script src="../assets/js/files-mount.js?v=26.12.12.21"></script>
++<script src="../assets/js/files-core.js?v=26.12.14.10"></script>
++<script src="../assets/js/files-mount.js?v=26.12.14.10"></script>
+ </body>
+ </html>
+diff --git a/public/index.html b/public/index.html
+index 76445fe..bb3adc0 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -29,9 +29,9 @@
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://wj.rmsup.site/","inLanguage":"ar"}</script>
+ 
+ <link rel="stylesheet" href="fonts/fonts.css">
+-<link rel="stylesheet" href="assets/css/styles.css?v=26.12.12.21">
+-<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.12.21">
+-<link rel="stylesheet" href="assets/css/files.css?v=26.12.12.21">
++<link rel="stylesheet" href="assets/css/styles.css?v=26.12.14.10">
++<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.14.10">
++<link rel="stylesheet" href="assets/css/files.css?v=26.12.14.10">
+ </head>
+ <body data-v="home">
+ 
+@@ -87,7 +87,7 @@
+     <details><summary>هل تعمل الأداة دون إنترنت؟</summary><p>نعم، يعمل المنشور والجدول بآخر بيانات محفوظة في الجهاز بعد أول فتح. أما الملفات فتحتاج إلى اتصال بالإنترنت.</p></details>
+     <details><summary>هل يظهر المنشور من اليمين إلى اليسار في تيليجرام؟</summary><p>نعم، يُنسخ النص مع علامات الاتجاه، فتظهر الفواصل والأرقام والوسوم بالترتيب الصحيح.</p></details>
+   </div>
+-  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.12.21</b><br>إعداد وبرمجة : رضا محمد</div>
++  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.14.10</b><br>إعداد وبرمجة : رضا محمد</div>
+ </section>
+ 
+ <section id="view-appts" class="view">
+@@ -262,9 +262,9 @@
+ </div>
+ <div class="toast" id="toast"></div>
+ 
+-<script src="assets/js/app.js?v=26.12.12.21" defer></script>
+-<script src="assets/js/files-core.js?v=26.12.12.21" defer></script>
+-<script src="assets/js/nav-extra.js?v=26.12.12.21" defer></script>
+-<script src="assets/js/click-actions.js?v=26.12.12.21" defer></script>
++<script src="assets/js/app.js?v=26.12.14.10" defer></script>
++<script src="assets/js/files-core.js?v=26.12.14.10" defer></script>
++<script src="assets/js/nav-extra.js?v=26.12.14.10" defer></script>
++<script src="assets/js/click-actions.js?v=26.12.14.10" defer></script>
+ </body>
+ </html>
+diff --git a/public/sw.js b/public/sw.js
+index 1d03f71..3889616 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1 +1 @@
+-const CACHE="wj-v26.12.12.21-r1";const SHELL=["./","./index.html","./assets/print/index.html","./manifest.json","./assets/css/styles.css","./assets/js/app.js","./assets/js/config.js","./assets/css/files.css","./assets/css/theme-sky.css","./assets/js/files-core.js","./assets/js/nav-extra.js","./assets/js/theme.js","./assets/js/click-actions.js","./assets/js/files-mount.js","./assets/js/print.js","./404.html","./images/logo.webp","./fonts/fonts.css","./fonts/cairo-arabic-400-normal.woff2","./fonts/cairo-arabic-500-normal.woff2","./fonts/cairo-arabic-600-normal.woff2","./fonts/cairo-arabic-700-normal.woff2","./fonts/cairo-arabic-800-normal.woff2","./fonts/cairo-arabic-900-normal.woff2","./fonts/cairo-latin-400-normal.woff2","./fonts/cairo-latin-500-normal.woff2","./fonts/cairo-latin-600-normal.woff2","./fonts/cairo-latin-700-normal.woff2","./fonts/cairo-latin-800-normal.woff2","./fonts/cairo-latin-900-normal.woff2","./fonts/material-icons-round.woff2","./images/icon-512-v2.png","./images/icon-192-v2.png","./images/icon-maskable-512-v2.png","./images/apple-touch-icon-v2.png"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});self.addEventListener("activate",e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})())});self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting()});self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")return;const url=new URL(req.url);if(!url.protocol.startsWith("http"))return;if(url.hostname.endsWith("supabase.co"))return;if(req.mode==="navigate"||url.pathname.endsWith("/")||url.pathname.endsWith(".html")){e.respondWith(networkFirst(req))}else{e.respondWith(cacheFirst(req))}});async function networkFirst(req){const cache=await caches.open(CACHE);try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch{return await cache.match(req)||await cache.match("./index.html")||Response.error()}}async function cacheFirst(req){const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch{return Response.error()}}
+\ No newline at end of file
++const CACHE="wj-v26.12.14.10-r1";const SHELL=["./","./index.html","./assets/print/index.html","./manifest.json","./assets/css/styles.css","./assets/js/app.js","./assets/js/config.js","./assets/css/files.css","./assets/css/theme-sky.css","./assets/js/files-core.js","./assets/js/nav-extra.js","./assets/js/theme.js","./assets/js/click-actions.js","./assets/js/files-mount.js","./assets/js/print.js","./404.html","./images/logo.webp","./fonts/fonts.css","./fonts/cairo-arabic-400-normal.woff2","./fonts/cairo-arabic-500-normal.woff2","./fonts/cairo-arabic-600-normal.woff2","./fonts/cairo-arabic-700-normal.woff2","./fonts/cairo-arabic-800-normal.woff2","./fonts/cairo-arabic-900-normal.woff2","./fonts/cairo-latin-400-normal.woff2","./fonts/cairo-latin-500-normal.woff2","./fonts/cairo-latin-600-normal.woff2","./fonts/cairo-latin-700-normal.woff2","./fonts/cairo-latin-800-normal.woff2","./fonts/cairo-latin-900-normal.woff2","./fonts/material-icons-round.woff2","./images/icon-512-v2.png","./images/icon-192-v2.png","./images/icon-maskable-512-v2.png","./images/apple-touch-icon-v2.png"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});self.addEventListener("activate",e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})())});self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting()});self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")return;const url=new URL(req.url);if(!url.protocol.startsWith("http"))return;if(url.hostname.endsWith("supabase.co"))return;if(req.mode==="navigate"||url.pathname.endsWith("/")||url.pathname.endsWith(".html")){e.respondWith(networkFirst(req))}else{e.respondWith(cacheFirst(req))}});async function networkFirst(req){const cache=await caches.open(CACHE);try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch{return await cache.match(req)||await cache.match("./index.html")||Response.error()}}async function cacheFirst(req){const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch{return Response.error()}}
+\ No newline at end of file

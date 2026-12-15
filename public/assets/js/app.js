@@ -1164,7 +1164,8 @@ function apptCard(a, i) {
   return li;
 }
 function renderHomeAppts() {
-  const recent = sortAppts(appts.slice(0, 5));
+  // Sort everything by date first, so the five shown are the nearest ones.
+  const recent = sortAppts(appts).slice(0, 5);
   $("appt-list").replaceChildren(
     ...(recent.length
       ? recent.map(apptCard)

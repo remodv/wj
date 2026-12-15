@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.14.10
+
+### Fixed
+- Home page: appointments are now sorted by date before the five nearest are shown. Previously the first five stored items were shown and sorted afterwards, which could hide upcoming appointments.
+- Admin page: editing or adding an appointment now reports success only when the database returns `saved`. Other results (`wrong`, `locked`, `bad_data`) show the matching error message.
+
 ## 26.12.12.21
 
 This release is a quality and documentation pass. The look and layout are unchanged.
