@@ -1,4 +1,4 @@
-const CACHE = "wj-v26.12.15.11-r1";
+const CACHE = "wj-v26.12.17.19-r1";
 const SHELL = [
   "./",
   "./index.html",

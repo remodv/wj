@@ -1,6 +1,6 @@
 [project]
 name = "wj-telegram-bot"
-version = "26.12.15.11"
+version = "26.12.17.19"
 requires-python = ">=3.10"
 
 [tool.ruff]

@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.17.19
+
+### Changed
+- Version bump across the whole project. No change to the site, the files page, the admin area or the bot.
+
 ## 26.12.15.11
 
 ### Changed
