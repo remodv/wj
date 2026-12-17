@@ -13,11 +13,13 @@
   "startUrl": "/",
   "iconUrl": "https://wj.rmsup.site/images/icon-512-v2.png",
   "maskableIconUrl": "https://wj.rmsup.site/images/icon-maskable-512-v2.png",
-  "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "enableNotifications": false,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "wj"
-  }
+  },
+  "appVersion": "1.0.0",
+  "splashScreenFadeOutDuration": 300,
+  "generatorApp": "bubblewrap-cli"
 }
