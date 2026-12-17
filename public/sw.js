@@ -1,4 +1,4 @@
-const CACHE = "wj-v26.12.17.19-r1";
+const CACHE = "wj-v26.12.17.19-r2";
 const SHELL = [
   "./",
   "./index.html",
@@ -77,7 +77,7 @@ async function networkFirst(req) {
     return res;
   } catch {
     return (
-      (await cache.match(req)) ||
+      (await cache.match(req, { ignoreSearch: true })) ||
       (await cache.match("./index.html")) ||
       Response.error()
     );
