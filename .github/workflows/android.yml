@@ -52,7 +52,7 @@ jobs:
         run: |
           mkdir -p ~/.bubblewrap
           printf '{\n  "jdkPath": "%s",\n  "androidSdkPath": "%s"\n}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
-          bubblewrap build --skipPwaValidation
+          yes y | bubblewrap build --skipPwaValidation
           mv app-release-signed.apk wj.apk
 
       - name: Upload APK to release
