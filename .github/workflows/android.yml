@@ -41,7 +41,7 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          bubblewrap build --skipPwaValidation
+          yes n | bubblewrap build --skipPwaValidation
           mv app-release-signed.apk wj.apk
 
       - name: Upload APK to release
