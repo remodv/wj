@@ -205,20 +205,31 @@ html.dark #gen .btn.primary { background: #3ba7e0; color: #04202f; }
 
 /* ---------- الطباعة: ورقة واحدة A4 مع هوامش ظاهرة ---------- */
 @media print {
+  /* يُخفى كل شيء في الصفحة ما عدا الجدول، فلا تظهر أي بقايا على صفحة ثانية */
+  html.gen-printing body * { visibility: hidden !important; }
+  html.gen-printing #gen, html.gen-printing #gen * { visibility: visible !important; }
   html.gen-printing, html.gen-printing body {
     height: auto !important; overflow: visible !important; background: #fff !important;
+    margin: 0 !important; padding: 0 !important;
   }
   html.gen-printing body { position: static; }
-  html.gen-printing .gen-hide { display: none !important; }
   html.gen-printing #gen {
-    position: absolute; top: 0; left: 0;
-    width: 210mm; height: 297mm; margin: 0; padding: 10mm;
+    position: absolute; top: 0; left: 0; right: auto; bottom: auto;
+    width: 190mm; height: 277mm; margin: 0; padding: 0;
     gap: 0; overflow: hidden; background: #fff;
     --paper: #fff; --cell: #fff; --field-bg: #fff; --text: #0d4570; --page-bg: #fff;
     --ink: #14609a; --ink-2: #1f7fb8; --gold: #3ba7e0; --gold-2: #a7d8f2;
+    --s: 1;
+  }
+  html.gen-printing #gen .stage {
+    width: 190mm; height: 277mm;
+  }
+  html.gen-printing #gen .sheet {
+    box-shadow: none; transform: none;
+    width: 190mm; height: 277mm; padding: 10mm 9mm 8mm;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   html.gen-printing #gen .toolbar, html.gen-printing #gen .cell-menu { display: none !important; }
-  html.gen-printing #gen .sheet { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html.gen-printing #gen .cell:hover, html.gen-printing #gen .cell:focus-visible { border-color: var(--ink-2); }
   #gen .cell .v:empty::before { content: none; }
 }
