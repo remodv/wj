@@ -1,15 +1,8 @@
-  /* المظهر: نفس مفتاح الموقع الرئيسي، والطباعة دائماً فاتحة */
-  function applyTheme(dark) {
-    document.documentElement.classList.toggle('dark', dark);
-    document.querySelector('#theme-btn .material-icons-round').textContent = dark ? 'light_mode' : 'dark_mode';
-  }
-  let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch {}
-  applyTheme(savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
-  document.getElementById('theme-btn').addEventListener('click', () => {
-    const dark = !document.documentElement.classList.contains('dark');
-    applyTheme(dark);
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
-  });
+/* جدول الطباعة: مضمّن مباشرة في الصفحة الرئيسية، ويعمل على عناصر #gen فقط */
+(function () {
+  const gen = document.getElementById('gen');
+  if (!gen) return;
+  const $ = (id) => document.getElementById(id);
 
   /* قائمة المواد المختصرة كما تظهر للطلاب في الجدول المطبوع */
   const SUBJECTS = ['إسلامية', 'عربي', 'E', 'رياضيات', 'أحياء', 'كيمياء', 'فيزياء', 'فنية', 'رياضة'];
@@ -18,13 +11,13 @@
   const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
 
   /* بناء الجدول: صف لكل حصة وخانة لكل يوم */
-  const grid = document.getElementById('grid');
-  PERIODS.forEach((p, r) => {
+  const grid = $('grid');
+  PERIODS.forEach((p) => {
     const label = document.createElement('div');
     label.className = 'period';
     label.textContent = p;
     grid.append(label);
-    DAYS.forEach(d => {
+    DAYS.forEach((d) => {
       const cell = document.createElement('div');
       cell.className = 'cell';
       cell.tabIndex = 0;
@@ -37,17 +30,17 @@
       grid.append(cell);
     });
   });
-  const cells = [...document.querySelectorAll('.cell')];
-  const valueOf = c => c.querySelector('.v');
+  const cells = [...gen.querySelectorAll('.cell')];
+  const valueOf = (c) => c.querySelector('.v');
 
-  /* قياس العرض على الشاشة: الورقة بمقاس A4 ثابت وتُصغَّر للعرض فقط */
+  /* قياس العرض: الورقة بمقاس A4 ثابت وتُصغَّر للعرض فقط */
   const PAGE_PX = 210 * 96 / 25.4;
   function setScale() {
     const s = Math.min(1, (window.innerWidth - 32) / PAGE_PX);
-    document.documentElement.style.setProperty('--s', s);
+    gen.style.setProperty('--s', s);
   }
 
-  /* يصغّر الخط تدريجياً حتى يتسع النص كاملاً دون اقتطاع أو كسر كلمة */
+  /* يصغّر الخط تدريجياً حتى يتسع النص كاملاً دون اقتطاع */
   function overflows(el) {
     return el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
   }
@@ -60,33 +53,35 @@
   /* حجم موحّد لكل خلايا الحصص: أصغر حجم يناسب أطول نص مكتوب */
   function fitCells() {
     let target = 28;
-    cells.forEach(c => {
+    cells.forEach((c) => {
       const v = valueOf(c);
       if (v.textContent.trim()) target = Math.min(target, fitOne(v, 28, 12));
     });
-    cells.forEach(c => { valueOf(c).style.fontSize = target + 'px'; });
+    cells.forEach((c) => { valueOf(c).style.fontSize = target + 'px'; });
   }
-  const banner = document.querySelector('.banner [contenteditable]');
-  const fields = document.querySelectorAll('.field [contenteditable]');
-  const credit = document.getElementById('credit');
+  const banner = gen.querySelector('.banner [contenteditable]');
+  const fields = gen.querySelectorAll('.field [contenteditable]');
+  const credit = $('credit');
   function fitAll() {
     fitOne(banner, 28, 14);
-    fields.forEach(el => fitOne(el, 20, 11));
+    fields.forEach((el) => fitOne(el, 20, 11));
     fitOne(credit, 17, 11);
     fitCells();
   }
 
   /* الحقول النصية: نص عادي فقط، وبدون أسطر جديدة */
-  document.addEventListener('keydown', e => {
+  document.addEventListener('keydown', (e) => {
+    if (!gen.contains(e.target)) return;
     if (e.key === 'Enter' && e.target.closest('[contenteditable]')) e.preventDefault();
   });
-  document.addEventListener('paste', e => {
-    if (!e.target.closest('[contenteditable]')) return;
+  document.addEventListener('paste', (e) => {
+    if (!gen.contains(e.target) || !e.target.closest('[contenteditable]')) return;
     e.preventDefault();
     const text = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s+/g, ' ');
     document.execCommand('insertText', false, text);
   });
-  document.addEventListener('input', e => {
+  document.addEventListener('input', (e) => {
+    if (!gen.contains(e.target)) return;
     const el = e.target.closest('[contenteditable]');
     if (!el) return;
     if (el === banner) fitOne(banner, 28, 14);
@@ -95,9 +90,9 @@
   });
 
   /* قائمة اختيار المادة */
-  const menu = document.getElementById('cell-menu');
+  const menu = $('cell-menu');
   let menuCell = null;
-  SUBJECTS.concat(['فارغ', NONE]).forEach(name => {
+  SUBJECTS.concat(['فارغ', NONE]).forEach((name) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'menuitem');
@@ -142,14 +137,14 @@
     cell.focus();
   }
 
-  cells.forEach(c => {
-    c.addEventListener('click', e => {
+  cells.forEach((c) => {
+    c.addEventListener('click', (e) => {
       e.stopPropagation();
       if (menuCell === c) { hideMenu(true); return; }
       const r = c.getBoundingClientRect();
       openMenu(c, r.left, r.bottom + 6);
     });
-    c.addEventListener('keydown', e => {
+    c.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         const r = c.getBoundingClientRect();
@@ -157,55 +152,32 @@
       }
     });
   });
-  menu.addEventListener('keydown', e => {
+  menu.addEventListener('keydown', (e) => {
     const items = [...menu.querySelectorAll('button')];
     const i = items.indexOf(document.activeElement);
     if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     if (e.key === 'Tab') { e.preventDefault(); hideMenu(true); }
   });
-  document.addEventListener('pointerdown', e => {
+  document.addEventListener('pointerdown', (e) => {
     if (!e.target.closest('#cell-menu') && !e.target.closest('.cell')) hideMenu(false);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideMenu(true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(true); });
   window.addEventListener('scroll', () => hideMenu(false), { passive: true });
   window.addEventListener('resize', () => { hideMenu(false); setScale(); });
 
-  document.getElementById('clear').addEventListener('click', () => {
+  $('clear').addEventListener('click', () => {
     if (!confirm('هل تريد مسح كل الحقول؟ (أسماء المُعدّين تبقى)')) return;
-    document.querySelectorAll('.banner [contenteditable], .field [contenteditable]').forEach(el => el.textContent = '');
-    cells.forEach(c => { valueOf(c).textContent = ''; c.classList.remove('no-class'); });
+    gen.querySelectorAll('.banner [contenteditable], .field [contenteditable]').forEach((el) => { el.textContent = ''; });
+    cells.forEach((c) => { valueOf(c).textContent = ''; c.classList.remove('no-class'); });
     fitAll();
     banner.focus();
   });
-  document.getElementById('print').addEventListener('click', () => { hideMenu(false); fitAll(); window.print(); });
-  window.addEventListener('beforeprint', fitAll);
+  $('print').addEventListener('click', () => { hideMenu(false); fitAll(); window.print(); });
+  window.addEventListener('beforeprint', () => { document.documentElement.classList.add('gen-printing'); fitAll(); });
+  window.addEventListener('afterprint', () => { document.documentElement.classList.remove('gen-printing'); });
 
   setScale();
   fitAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-
-/* ---- extracted from the print page ---- */
-(function(){
-  var embedded = location.search.indexOf("embed") > -1 || window.top !== window.self;
-  if (embedded) {
-    document.documentElement.classList.add("embedded");
-    var sync = function(){
-      try { document.documentElement.classList.toggle("dark", window.parent.document.documentElement.classList.contains("dark")); } catch (e) {}
-    };
-    sync();
-    try { new MutationObserver(sync).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
-  }
-  function fit(){
-    var b = document.body;
-    b.style.zoom = "";
-    if (window.matchMedia("print").matches) return;
-    var w = document.documentElement.scrollWidth, avail = window.innerWidth - 16;
-    if (w > avail) b.style.zoom = (avail / w).toFixed(3);
-  }
-  window.addEventListener("resize", fit);
-  window.addEventListener("load", fit);
-  window.addEventListener("beforeprint", function(){ document.body.style.zoom = ""; });
-  window.addEventListener("afterprint", fit);
-  fit();
 })();

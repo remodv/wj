@@ -67,14 +67,6 @@ html.dark body {
 #view-gen {
   padding: 0;
 }
-#view-gen iframe {
-  display: block;
-  width: 100%;
-  height: calc(100dvh - 150px);
-  border: 0;
-  background: var(--bg);
-  border-radius: 18px;
-}
 #view-files {
   padding: 14px 14px 110px;
 }

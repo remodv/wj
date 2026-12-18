@@ -2,6 +2,18 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.18.18
+
+### Changed
+- Version bump across the whole project.
+- Service worker cache renamed to `wj-v26.12.18.18-r1` so that browsers pick up the embedded timetable.
+
+## 26.12.17.20
+
+### Changed
+- The timetable tab is now part of the home page itself, not a separate page inside a frame. The old print page and its script were removed.
+- The offline fallback of the service worker ignores the query string when reading the cache.
+
 ## 26.12.17.19
 
 ### Changed

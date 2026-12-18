@@ -22,10 +22,11 @@ test("files page renders its content", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("print timetable page loads without errors", async ({ page }) => {
+test("timetable tab loads without errors", async ({ page }) => {
   const errors = trackPageErrors(page);
-  await page.goto("/assets/print/index.html");
-  await expect(page.locator("body")).toBeVisible();
+  await page.goto("/");
+  await page.evaluate(() => window.tab && window.tab("gen"));
+  await expect(page.locator("#gen")).toBeVisible();
   await page.waitForTimeout(500);
   expect(errors).toEqual([]);
 });

@@ -29,9 +29,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://wj.rmsup.site/","inLanguage":"ar"}</script>
 
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=26.12.17.19">
-<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.17.19">
-<link rel="stylesheet" href="assets/css/files.css?v=26.12.17.19">
+<link rel="stylesheet" href="assets/css/styles.css?v=26.12.18.18">
+<link rel="stylesheet" href="assets/css/theme-sky.css?v=26.12.18.18">
+<link rel="stylesheet" href="assets/css/files.css?v=26.12.18.18">
+<link rel="stylesheet" href="assets/css/gen.css?v=26.12.18.18">
 </head>
 <body data-v="home">
 
@@ -87,7 +88,7 @@
     <details><summary>هل تعمل الأداة دون إنترنت؟</summary><p>نعم، يعمل المنشور والجدول بآخر بيانات محفوظة في الجهاز بعد أول فتح. أما الملفات فتحتاج إلى اتصال بالإنترنت.</p></details>
     <details><summary>هل يظهر المنشور من اليمين إلى اليسار في تيليجرام؟</summary><p>نعم، يُنسخ النص مع علامات الاتجاه، فتظهر الفواصل والأرقام والوسوم بالترتيب الصحيح.</p></details>
   </div>
-  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.17.19</b><br>إعداد وبرمجة : رضا محمد</div>
+  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v26.12.18.18</b><br>إعداد وبرمجة : رضا محمد</div>
 </section>
 
 <section id="view-appts" class="view">
@@ -148,7 +149,56 @@
       <div class="day-note" id="day-note-6" hidden></div><div class="bubble" id="result"></div></div>
 </section>
 
-<section class="view" id="view-gen" aria-label="الجدول"><iframe id="gen-frame" data-src="assets/print/index.html?embed=1" title="جدول الطباعة"></iframe></section>
+<section class="view" id="view-gen" aria-label="الجدول">
+<div id="gen">
+<div class="toolbar">
+  <p>اختر المادة لكل حصة من القائمة، ثم اطبع الورقة أو اختر «حفظ بصيغة PDF».</p>
+  <div class="actions">
+    <button class="btn" type="button" id="clear">مسح الكل</button>
+    <button class="btn primary" type="button" id="print">طباعة / حفظ PDF</button>
+  </div>
+</div>
+
+<div class="stage">
+<div class="sheet" role="region" aria-label="جدول الدروس الأسبوعي">
+
+  <div class="banner">
+    <div id="school" contenteditable="true" role="textbox" aria-label="اسم المدرسة" data-placeholder="اسم المدرسة"></div>
+  </div>
+
+  <div class="meta">
+    <div class="field">
+      <span class="tag">الصف</span>
+      <div contenteditable="true" role="textbox" aria-label="الصف" data-placeholder="اكتب الصف"></div>
+    </div>
+    <div class="field">
+      <span class="tag">الشعبة</span>
+      <div contenteditable="true" role="textbox" aria-label="الشعبة" data-placeholder="اكتب الشعبة"></div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    <div></div>
+    <div class="day">الأحد</div>
+    <div class="day">الاثنين</div>
+    <div class="day">الثلاثاء</div>
+    <div class="day">الأربعاء</div>
+    <div class="day">الخميس</div>
+    <!-- الصفوف الستة تُولَّد من السكربت -->
+  </div>
+
+  <div class="footer">
+    <span class="line"></span>
+    <span class="credit" id="credit" contenteditable="true" role="textbox" aria-label="أسماء المُعدّين" data-placeholder="أسماء المُعدّين">إعداد : رضا محمد وعبدالله صعيو</span>
+    <span class="line"></span>
+  </div>
+
+</div>
+</div>
+
+<div class="cell-menu" id="cell-menu" role="menu" aria-label="اختر المادة"></div>
+</div>
+</section>
 <section class="view" id="view-files" aria-label="الملفات"><div id="wjf-home"></div></section>
 </main>
 <nav class="bar"><div class="bar-in">
@@ -262,9 +312,10 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/app.js?v=26.12.17.19" defer></script>
-<script src="assets/js/files-core.js?v=26.12.17.19" defer></script>
-<script src="assets/js/nav-extra.js?v=26.12.17.19" defer></script>
-<script src="assets/js/click-actions.js?v=26.12.17.19" defer></script>
+<script src="assets/js/app.js?v=26.12.18.18" defer></script>
+<script src="assets/js/files-core.js?v=26.12.18.18" defer></script>
+<script src="assets/js/gen.js?v=26.12.18.18" defer></script>
+<script src="assets/js/nav-extra.js?v=26.12.18.18" defer></script>
+<script src="assets/js/click-actions.js?v=26.12.18.18" defer></script>
 </body>
 </html>
