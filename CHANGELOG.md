@@ -2,6 +2,17 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## Unreleased
+
+### Fixed
+- `save_schedule` now inserts the day row when it is missing, instead of reporting success without writing. The fix is in `supabase/008_fix_save_schedule.sql`; apply it once to the live database after a backup.
+- The Playwright timetable test clicks the real tab button and checks that the view becomes active.
+- The staging test sets the JWT claims the way `auth.uid()` reads them.
+- Added `supabase/checks/03_no_placeholder_admin.sql`, which fails if `is_admin()` still uses the placeholder UUID.
+- README and SECURITY now state PDF.js 4.10.38.
+- Timetable print: fits on one A4 page with visible margins; print styles for `@page` moved to `assets/css/print.css`.
+- Touch targets on touch screens are at least 44 by 44 px (`assets/css/touch.css`).
+
 ## 26.12.18.18
 
 ### Changed
@@ -51,11 +62,11 @@ This release is a quality and documentation pass. The look and layout are unchan
 ### Changed in code
 - PDF.js upgraded from 3.11.174 to 4.10.38, loaded as an ES module from jsDelivr on the first preview. This removes the old CVE-2024-4367 exposure in the bundled version.
 - Inline `onclick`, `onchange`, and `onkeydown` handlers were replaced with `data-*` attributes and one delegated listener in `assets/js/click-actions.js`.
-- The inline scripts in the files page and the print page were moved to `assets/js/files-mount.js` and `assets/js/print.js`.
+- The inline scripts in the files page and the print page were moved to `assets/js/files-mount.js` and `assets/js/print.js`. (The print page and `print.js` were removed later, when the timetable was embedded in the home page.)
 - The new files are in the service worker precache list.
 
 ### Testing
-- Added Playwright smoke tests in `e2e/` (home, files, print page, PDF.js module), run by `.github/workflows/e2e.yml` on every pull request.
+- Added Playwright smoke tests in `e2e/` (home, files, timetable tab, PDF.js module), run by `.github/workflows/e2e.yml` on every pull request.
 - Added Lighthouse CI (`lighthouserc.json`, `.github/workflows/lighthouse.yml`) on the live site, weekly and on demand. Accessibility and SEO are errors; performance and best practices are warnings.
 - Added `.github/workflows/db-checks.yml`, a manual workflow that runs the Supabase permission checks against a staging project, using the `staging` environment secrets.
 

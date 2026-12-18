@@ -174,8 +174,34 @@
     banner.focus();
   });
   $('print').addEventListener('click', () => { hideMenu(false); fitAll(); window.print(); });
-  window.addEventListener('beforeprint', () => { document.documentElement.classList.add('gen-printing'); fitAll(); });
-  window.addEventListener('afterprint', () => { document.documentElement.classList.remove('gen-printing'); });
+  /* الطباعة: تُخفى بقية الصفحة ويبقى مسار #gen وحده، بحجم مناسب للهوامش */
+  const PRINT_SCALE = 0.9;
+  let hiddenForPrint = [];
+  function isolateForPrint() {
+    hiddenForPrint = [];
+    let el = gen;
+    while (el && el.parentElement && el !== document.body) {
+      for (const sib of el.parentElement.children) {
+        if (sib !== el) { sib.classList.add('gen-hide'); hiddenForPrint.push(sib); }
+      }
+      el = el.parentElement;
+    }
+  }
+  function restoreAfterPrint() {
+    hiddenForPrint.forEach((n) => n.classList.remove('gen-hide'));
+    hiddenForPrint = [];
+  }
+  window.addEventListener('beforeprint', () => {
+    document.documentElement.classList.add('gen-printing');
+    gen.style.setProperty('--s', PRINT_SCALE);
+    isolateForPrint();
+    fitAll();
+  });
+  window.addEventListener('afterprint', () => {
+    document.documentElement.classList.remove('gen-printing');
+    restoreAfterPrint();
+    setScale();
+  });
 
   setScale();
   fitAll();

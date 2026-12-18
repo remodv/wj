@@ -181,6 +181,14 @@ begin
   update public.schedule
      set l1 = l[1], l2 = l[2], l3 = l[3], l4 = l[4], l5 = l[5], l6 = l[6]
    where day_index = day_idx;
+
+  if not found then
+    insert into public.schedule (day_index, day_name, l1, l2, l3, l4, l5, l6)
+    values (day_idx,
+            (array['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'])[day_idx + 1],
+            l[1], l[2], l[3], l[4], l[5], l[6]);
+  end if;
+
   return 'saved';
 end;
 $$;

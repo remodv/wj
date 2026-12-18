@@ -25,8 +25,9 @@ test("files page renders its content", async ({ page }) => {
 test("timetable tab loads without errors", async ({ page }) => {
   const errors = trackPageErrors(page);
   await page.goto("/");
-  await page.evaluate(() => window.tab && window.tab("gen"));
-  await expect(page.locator("#gen")).toBeVisible();
+  await page.locator('[data-tab="gen"]').first().click();
+  await expect(page.locator("#view-gen")).toHaveClass(/\bon\b/);
+  await expect(page.locator("#gen .sheet")).toBeVisible();
   await page.waitForTimeout(500);
   expect(errors).toEqual([]);
 });

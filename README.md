@@ -90,7 +90,7 @@ Pushing to `main` runs the quality checks and then publishes `public/` to GitHub
 ## Known limitations
 
 - The admin account is identified by one user ID in the database SQL and one in the frontend. Both must match. See `supabase/README.md`.
-- The PDF viewer uses PDF.js 3.11.174 with eval disabled. Upgrading to a patched release is planned and needs full testing (see `CHANGELOG.md`).
+- The PDF viewer uses PDF.js 4.10.38, loaded as an ES module from jsDelivr on the first preview, with eval disabled.
 The code is licensed under the MIT License. See the `LICENSE` file. The content of the lesson files uploaded to the files page is not covered by this license.
 
 ## Contributing

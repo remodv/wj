@@ -16,7 +16,8 @@ end $$;
 reset role;
 
 set local role authenticated;
-select set_config('request.jwt.uid', '<STAGING-ADMIN-UUID>', true);
+select set_config('request.jwt.claim.sub', '<STAGING-ADMIN-UUID>', true);
+select set_config('request.jwt.claims', json_build_object('sub', '<STAGING-ADMIN-UUID>', 'role', 'authenticated')::text, true);
 do $$ declare r text; begin
   r := public.admin_save_appointment('', null, 'admin test', current_date);
   if r <> 'saved' then raise exception 'FAIL: admin save returned %', r; end if;
@@ -25,7 +26,8 @@ end $$;
 reset role;
 
 set local role authenticated;
-select set_config('request.jwt.uid', '11111111-1111-1111-1111-111111111111', true);
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+select set_config('request.jwt.claims', json_build_object('sub', '11111111-1111-1111-1111-111111111111', 'role', 'authenticated')::text, true);
 do $$ declare r text; begin
   r := public.admin_save_appointment('', null, 'intruder', current_date);
   if r <> 'wrong' then raise exception 'FAIL: non-admin got %', r; end if;

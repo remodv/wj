@@ -1,0 +1,7 @@
+/* أهداف اللمس: 44×44 بكسل على الشاشات التي تعمل باللمس، دون تغيير الألوان أو الترتيب */
+@media (pointer: coarse) {
+  button, [role="button"], a.btn, .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

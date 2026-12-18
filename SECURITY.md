@@ -18,7 +18,7 @@ I will reply as soon as I can, fix the problem, and credit you if you want that.
 
 ## Known open items
 
-- **PDF.js.** The PDF viewer uses PDF.js 3.11.174 with eval disabled, which mitigates CVE-2024-4367. A full upgrade to a patched release is planned and will be tested before it is released.
+- **PDF.js.** The PDF viewer uses PDF.js 4.10.38, loaded as an ES module from jsDelivr on the first preview, with eval disabled. The old bundled version 3.11.174 that was exposed to CVE-2024-4367 is no longer used.
 - **Admin identity.** The admin user ID appears in two places (SQL and the frontend). They must always match.
 
 ## Supported versions
