@@ -1,10 +1,10 @@
 # Wajibat Bacher (واجبات باچر)
 
-**Wajibat Bacher** is a static website and Telegram bot I built for my class group. It helps students see the daily timetable, write the daily homework post, check appointments, and download lesson files. The live site is **https://wj.rmsup.site**.
+**Wajibat Bacher** is a static website and Telegram bot built for a class group. It helps students view the weekly timetable, prepare the daily homework post, check appointments, and download lesson files. The live site is **https://wj.rmsup.site**.
 
-I am **Reda Mohammed (رضا محمد)**, the mentor and supervisor of this project. I design the features and decide what the project needs. **Claude** (an AI model by Anthropic) is the programmer who wrote and maintains the code in this repository.
+**Reda Mohammed (رضا محمد)** is the project owner, mentor, and supervisor. He defines the features and decides what the project needs. **Claude** (an AI model by Anthropic) is the programmer who writes and maintains the code in this repository.
 
-Version: **26.12.18.20**
+Version: **26.12.18.23**
 
 ---
 
@@ -91,7 +91,10 @@ Pushing to `main` runs the quality checks and then publishes `public/` to GitHub
 
 - The admin account is identified by one user ID in the database SQL and one in the frontend. Both must match. See `supabase/README.md`.
 - The PDF viewer uses PDF.js 4.10.38, loaded as an ES module from jsDelivr on the first preview, with eval disabled.
-The code is licensed under the MIT License. See the `LICENSE` file. The content of the lesson files uploaded to the files page is not covered by this license.
+
+## License
+
+The code is licensed under the MIT License. See the [`LICENSE`](LICENSE) file. The lesson files uploaded to the files page are not covered by this license.
 
 ## Contributing
 

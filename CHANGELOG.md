@@ -2,6 +2,23 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
+## 26.12.18.23 (stable)
+
+### Summary
+First stable release. It includes the fixes below and a cleaned-up repository.
+
+### Changed
+- Repository cleanup: removed the optional Lighthouse audit (`lighthouse.yml`, `lighthouserc.json`).
+- Documentation revised for a public audience; the README, CONTRIBUTING and this changelog name the project owner and the programmer.
+- Version bumped to `26.12.18.23` in the footer, every `?v=` query, the service worker cache (`wj-v26.12.18.23-r1`), `pyproject.toml`, README and SECURITY.
+- Sitemap `lastmod` updated for the home and files pages.
+
+### Fixed
+- Timetable print fits on one A4 page, and hidden page content no longer adds a blank first page.
+- First visit no longer reloads the page after the service worker takes control, so the timetable tab stays open.
+- Pages deploy uses the default `github-pages` artifact name, so a re-run deploy finds its artifact.
+- Timetable saving: `save_schedule` inserts a missing day row (`supabase/008_fix_save_schedule.sql`, applied to the live database).
+
 ## 26.12.18.20
 
 ### Fixed
@@ -14,7 +31,7 @@ All notable changes to this project are listed here, newest first. Versions use 
 - Touch targets on touch screens are at least 44 by 44 px (`assets/css/touch.css`).
 - First visit no longer reloads the page: the service worker's first activation fired `controllerchange`, which reloaded the page and returned it to the home tab. Reload now happens only when an existing worker is replaced by an update.
 - Timetable print: the sheet is 270 mm high so it stays on one A4 page, and only the timetable is visible while printing.
-- Service worker cache name is `wj-v26.12.18.20-r1`.
+- Service worker cache name is `wj-v26.12.18.23-r1`.
 - Timetable print: other page content is hidden with `display: none`, so the printed PDF no longer starts with a blank page.
 - Pages deploy: the artifact is named with the default `github-pages` instead of one containing the run attempt, which failed when the workflow was re-run.
 

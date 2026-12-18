@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for looking at this project. I, Reda Mohammed, supervise it, and Claude writes most of the code. Please read this page before you change anything.
+Thank you for your interest in this project. Reda Mohammed supervises it, and Claude, an AI programmer by Anthropic, writes and maintains the code. Please read this page before making changes.
 
 ## Ground rules
 
