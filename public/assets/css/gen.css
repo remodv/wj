@@ -206,6 +206,9 @@ html.dark #gen .btn.primary { background: #3ba7e0; color: #04202f; }
 /* ---------- الطباعة: ورقة واحدة A4 مع هوامش ظاهرة ---------- */
 @media print {
   /* لا يطبع إلا الجدول، فلا تظهر أي بقايا في صفحة ثانية */
+  /* ما عدا الجدول يُخفى بالكامل (display) حتى لا يحجز مساحة، فلا تظهر صفحة فارغة قبله */
+  html.gen-printing .gen-hide { display: none !important; }
+  html.gen-printing body :not(#gen):not(#gen *) { margin: 0 !important; padding: 0 !important; }
   html.gen-printing body * { visibility: hidden !important; }
   html.gen-printing #gen, html.gen-printing #gen * { visibility: visible !important; }
   html.gen-printing, html.gen-printing body {
