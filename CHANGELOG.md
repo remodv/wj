@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here, newest first. Versions use the `YY.MM.DD.N` form.
 
-## Unreleased
+## 26.12.18.20
 
 ### Fixed
 - `save_schedule` now inserts the day row when it is missing, instead of reporting success without writing. The fix is in `supabase/008_fix_save_schedule.sql`; apply it once to the live database after a backup.
@@ -12,6 +12,9 @@ All notable changes to this project are listed here, newest first. Versions use 
 - README and SECURITY now state PDF.js 4.10.38.
 - Timetable print: fits on one A4 page with visible margins; print styles for `@page` moved to `assets/css/print.css`.
 - Touch targets on touch screens are at least 44 by 44 px (`assets/css/touch.css`).
+- First visit no longer reloads the page: the service worker's first activation fired `controllerchange`, which reloaded the page and returned it to the home tab. Reload now happens only when an existing worker is replaced by an update.
+- Timetable print: the sheet is 270 mm high so it stays on one A4 page, and only the timetable is visible while printing.
+- Service worker cache name is `wj-v26.12.18.20-r1`.
 
 ## 26.12.18.18
 

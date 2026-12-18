@@ -1373,9 +1373,12 @@ window.addEventListener("online", async () => {
 });
 (function () {
   if (!("serviceWorker" in navigator)) return;
+  /* إعادة التحميل تكون عند تحديث فعلي فقط. عند أول زيارة يتولى الـ Service Worker
+     الصفحة فتصل controllerchange بلا سبب، فكانت الصفحة تُعاد تحميلها وتعود إلى الرئيسية. */
+  const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!reloading) {
+    if (hadController && !reloading) {
       reloading = true;
       location.reload();
     }

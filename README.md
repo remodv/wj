@@ -4,7 +4,7 @@
 
 I am **Reda Mohammed (رضا محمد)**, the mentor and supervisor of this project. I design the features and decide what the project needs. **Claude** (an AI model by Anthropic) is the programmer who wrote and maintains the code in this repository.
 
-Version: **26.12.18.18**
+Version: **26.12.18.20**
 
 ---
 
