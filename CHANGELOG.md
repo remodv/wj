@@ -15,6 +15,7 @@ All notable changes to this project are listed here, newest first. Versions use 
 - First visit no longer reloads the page: the service worker's first activation fired `controllerchange`, which reloaded the page and returned it to the home tab. Reload now happens only when an existing worker is replaced by an update.
 - Timetable print: the sheet is 270 mm high so it stays on one A4 page, and only the timetable is visible while printing.
 - Service worker cache name is `wj-v26.12.18.20-r1`.
+- Pages deploy: the artifact is named with the default `github-pages` instead of one containing the run attempt, which failed when the workflow was re-run.
 
 ## 26.12.18.18
 
